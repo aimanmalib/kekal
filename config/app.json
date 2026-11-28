@@ -309,6 +309,13 @@
       "_doc": "Solana Mobile Wallet Adapter (ADR 0040). In an Android browser and in the Android app, the /kedai and /timbang wallet picker adds a Mobile Wallet Adapter entry that opens a wallet app on the phone (the Seed Vault Wallet on a Seeker, Phantom, Solflare) for the cluster chain. Not offered on desktop or iOS, nor inside an in-app WebView. The wallet shows app.name, the site url and identityIcon (a path relative to the site url) when it asks to connect. enabled false = no entry, and solana-mobile leaves /api/health features.",
       "enabled": true,
       "identityIcon": "icons/icon-192.png"
+    },
+    "android": {
+      "_doc": "The Android app (apps/android, a Trusted Web Activity of the site, ADR 0040). /.well-known/assetlinks.json states that packageName, signed with a certificate whose SHA-256 is in sha256CertFingerprints, may open this site full screen without a browser bar. Must match packageId and fingerprints in apps/android/twa-manifest.json (a test checks). An empty fingerprint list serves an empty statement list.",
+      "packageName": "com.sasateguh.kekal",
+      "sha256CertFingerprints": [
+        "09:55:90:63:08:C1:63:57:EA:3B:7A:F9:E1:75:D6:BB:72:1B:66:40:75:56:FA:BA:A7:DD:8F:84:BE:EE:4F:0A"
+      ]
     }
   }
 }

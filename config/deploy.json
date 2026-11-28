@@ -3,6 +3,6 @@
   "smoke": {
     "port": 3000,
     "timeoutSecs": 90,
-    "paths": ["/", "/demo", "/contoh", "/kedai", "/semak", "/timbang", "/manifest.webmanifest", "/icons/icon-512.png"]
+    "paths": ["/", "/demo", "/contoh", "/kedai", "/semak", "/timbang", "/manifest.webmanifest", "/icons/icon-512.png", "/.well-known/assetlinks.json"]
   }
 }

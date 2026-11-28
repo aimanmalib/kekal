@@ -1,0 +1,15 @@
+# Bubblewrap output never enters git: the generated Gradle project, signed packages and any keystore.
+/build/
+/app/
+/gradle/
+gradlew
+gradlew.bat
+*.gradle
+gradle.properties
+manifest-checksum.txt
+store_icon.png
+*.keystore
+*.jks
+*.apk
+*.aab
+*.idsig

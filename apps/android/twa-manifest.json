@@ -1,0 +1,49 @@
+{
+  "packageId": "com.sasateguh.kekal",
+  "host": "kekal.sasateguh.com",
+  "name": "Kekal",
+  "launcherName": "Kekal",
+  "display": "standalone",
+  "themeColor": "#FAF8F1",
+  "themeColorDark": "#FAF8F1",
+  "navigationColor": "#FAF8F1",
+  "navigationColorDark": "#FAF8F1",
+  "navigationDividerColor": "#FAF8F1",
+  "navigationDividerColorDark": "#FAF8F1",
+  "backgroundColor": "#FAF8F1",
+  "enableNotifications": false,
+  "startUrl": "/",
+  "iconUrl": "https://kekal.sasateguh.com/icons/icon-512.png",
+  "maskableIconUrl": "https://kekal.sasateguh.com/icons/maskable-512.png",
+  "splashScreenFadeOutDuration": 300,
+  "signingKey": {
+    "path": "./android.keystore",
+    "alias": "kekal"
+  },
+  "appVersionName": "0.1.0",
+  "appVersionCode": 1,
+  "shortcuts": [],
+  "generatorApp": "bubblewrap-cli",
+  "webManifestUrl": "https://kekal.sasateguh.com/manifest.webmanifest",
+  "fallbackType": "customtabs",
+  "features": {},
+  "alphaDependencies": {
+    "enabled": false
+  },
+  "enableSiteSettingsShortcut": true,
+  "isChromeOSOnly": false,
+  "isMetaQuest": false,
+  "fullScopeUrl": "https://kekal.sasateguh.com/",
+  "minSdkVersion": 24,
+  "orientation": "default",
+  "fingerprints": [
+    {
+      "name": "release",
+      "value": "09:55:90:63:08:C1:63:57:EA:3B:7A:F9:E1:75:D6:BB:72:1B:66:40:75:56:FA:BA:A7:DD:8F:84:BE:EE:4F:0A"
+    }
+  ],
+  "additionalTrustedOrigins": [],
+  "retainedBundles": [],
+  "displayOverride": [],
+  "appVersion": "0.1.0"
+}
