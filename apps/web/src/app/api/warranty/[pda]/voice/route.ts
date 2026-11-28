@@ -1,14 +1,13 @@
 // GET /api/warranty/[pda]/voice?lang=ms: the card read aloud by a stock ElevenLabs voice (ADR 0038), as MP3.
 // The words come from the live warranty and locales; each distinct text is generated once and kept on disk.
 // 404 voice_off when this deployment has no voice key; 429 voice_cap past the daily limits; 502 when the voice API fails.
-import { join } from "node:path";
-import { runtimeCluster, webConfig } from "@/lib/config";
+import { runtimeCluster } from "@/lib/config";
 import { dataStore } from "@/lib/data";
 import { isLang, translator } from "@/lib/i18n";
 import { requestLang } from "@/lib/request-lang";
 import { voiceKey } from "@/lib/voice/elevenlabs";
 import { narration } from "@/lib/voice/narration";
-import { statusAudio } from "@/lib/voice/service";
+import { statusAudio, voiceCacheDir } from "@/lib/voice/service";
 import { readWarranty } from "@/lib/warranty/read";
 import { readResponse } from "@/lib/warranty/read-response";
 import { termsStore } from "@/lib/warranty/terms-store";
@@ -26,7 +25,7 @@ export async function GET(req: Request, { params }: { params: Promise<{ pda: str
   const out = await statusAudio(r.view.pda, narration(r.view, lang, translator(lang)), lang, {
     key,
     store: dataStore(),
-    cacheDir: join(process.cwd(), webConfig.voice.cacheDir),
+    cacheDir: voiceCacheDir(),
     now: Math.floor(Date.now() / 1000),
   });
   if (!out.ok) {

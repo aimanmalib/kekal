@@ -411,7 +411,7 @@
   "voice.say.reserve": "Kedai telah mengasingkan {reserve} {currency} untuk anda, disimpan di Solana sehingga {expires}.",
   "voice.say.paid": "{amount} {currency} telah dibayar kepada kad ini.",
   "voice.record": "Sebut kerosakan",
-  "voice.recordLabel": "Atau sebut sahaja: rakam kerosakan dengan kata-kata anda, kemudian semak dan ubah teks sebelum menghantar.",
+  "voice.recordLabel": "Atau sebut sahaja: rakam kerosakan dengan kata-kata anda. ElevenLabs menukarnya kepada teks yang anda semak dan ubah sebelum menghantar; rakaman tidak disimpan di sini.",
   "voice.recording": "Merakam… ketik untuk berhenti",
   "voice.transcribing": "Menukar suara anda kepada teks…",
   "voice.transcribed": "Semak teks, kemudian hantar tuntutan.",

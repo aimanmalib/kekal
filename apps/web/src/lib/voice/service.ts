@@ -32,6 +32,11 @@ async function withinLimits(d: VoiceDeps, kind: "tts" | "stt", warranty: string,
 
 const inflight = new Map<string, Promise<Uint8Array>>();
 
+/** Where generated audio is kept: KEKAL_VOICE_CACHE_DIR (the image points it at the data volume), else web.voice.cacheDir under `cwd`. */
+export function voiceCacheDir(env: Record<string, string | undefined> = process.env, cwd: string = process.cwd()): string {
+  return env.KEKAL_VOICE_CACHE_DIR?.trim() || join(cwd, webConfig.voice.cacheDir);
+}
+
 export function audioFile(cacheDir: string, text: string, lang: Lang, cfg: VoiceConfig = webConfig.voice): string {
   const hash = createHash("sha256").update([cfg.voiceId, cfg.ttsModel, cfg.outputFormat, lang, text].join("\n")).digest("hex");
   return join(cacheDir, `${hash}.mp3`);

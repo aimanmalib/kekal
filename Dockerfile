@@ -14,7 +14,7 @@ RUN pnpm --filter @kekal/web build \
 
 FROM node:22-alpine
 ENV NODE_ENV=production NEXT_TELEMETRY_DISABLED=1 PORT=3000 HOSTNAME=0.0.0.0 TZ=UTC \
-    KEKAL_SQLITE_PATH=/app/data/kekal.db KEKAL_MIGRATIONS_DIR=/app/migrations
+    KEKAL_SQLITE_PATH=/app/data/kekal.db KEKAL_MIGRATIONS_DIR=/app/migrations KEKAL_VOICE_CACHE_DIR=/app/data/voice
 WORKDIR /app
 # Standalone output keeps the monorepo layout: the server lives at apps/web/server.js.
 COPY --from=build /repo/apps/web/.next/standalone ./

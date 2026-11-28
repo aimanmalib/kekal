@@ -10,7 +10,7 @@ import { liveFeatures } from "../src/lib/health";
 import { translator } from "../src/lib/i18n";
 import { voiceKey } from "../src/lib/voice/elevenlabs";
 import { narration, spokenAmount, spokenDate } from "../src/lib/voice/narration";
-import { claimText, statusAudio, type VoiceDeps } from "../src/lib/voice/service";
+import { claimText, statusAudio, voiceCacheDir, type VoiceDeps } from "../src/lib/voice/service";
 import { T0, entry, view, warrantyAcc } from "./warranty-fixtures";
 
 const cfg = app.web.voice;
@@ -146,6 +146,13 @@ describe("spoken claim", () => {
   it("answers 502 when nothing was heard", async () => {
     const { f } = stubFetch(() => Response.json({ text: "  " }));
     expect(await claimText("w1", audio, "en", deps({ fetch: f }))).toMatchObject({ ok: false, status: 502 });
+  });
+});
+
+describe("cache folder", () => {
+  it("follows KEKAL_VOICE_CACHE_DIR, else the config path under the working folder", () => {
+    expect(voiceCacheDir({ KEKAL_VOICE_CACHE_DIR: "/app/data/voice" }, "/app/apps/web")).toBe("/app/data/voice");
+    expect(voiceCacheDir({}, "/x")).toBe(join("/x", cfg.cacheDir));
   });
 });
 
