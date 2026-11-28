@@ -5,13 +5,15 @@ interface Props {
   /** Each link is left out while its value is null, so the row never points at something that does not exist yet. */
   videoUrl: string | null;
   repoUrl: string | null;
+  /** The Android app (the release page with the signed APK); left out while null. */
+  androidUrl?: string | null;
   /** Program address and its explorer page; null while the program is not on the cluster. */
   program: { id: string; explorer: string } | null;
   network: string;
 }
 
 /** The short row at the top of the home page: the video, the source code and the program, for someone reviewing the project. */
-export function JudgeLinks({ t, videoUrl, repoUrl, program, network }: Props) {
+export function JudgeLinks({ t, videoUrl, repoUrl, androidUrl = null, program, network }: Props) {
   if (!videoUrl && !repoUrl && !program) return null;
   return (
     <nav className="judge-links" aria-label={t("home.judge.label")}>
@@ -24,6 +26,11 @@ export function JudgeLinks({ t, videoUrl, repoUrl, program, network }: Props) {
         {repoUrl ? (
           <li>
             <a href={repoUrl}>{t("home.link.repo")}</a>
+          </li>
+        ) : null}
+        {androidUrl ? (
+          <li>
+            <a href={androidUrl}>{t("home.link.android")}</a>
           </li>
         ) : null}
         {program ? (

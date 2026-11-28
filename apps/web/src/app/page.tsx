@@ -44,6 +44,7 @@ export default async function Home() {
           t={t}
           videoUrl={webConfig.home.videoUrl}
           repoUrl={webConfig.home.repoUrl}
+          androidUrl={webConfig.home.androidUrl}
           program={cluster.deployed ? { id: cluster.programId, explorer } : null}
           network={network}
         />

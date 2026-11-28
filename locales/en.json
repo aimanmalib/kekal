@@ -228,6 +228,7 @@
   "home.link.semak": "Check a warranty card",
   "home.link.timbang": "Arbiter board",
   "home.link.repo": "Source code",
+  "home.link.android": "Android app (APK)",
   "home.link.video": "Video walkthrough",
   "wallet.why": "Shops and arbiters sign with their own Solana wallet set to devnet (Phantom, Solflare, Backpack). The wallet pays the small network fee; Kekal never holds your wallet key.",
   "wallet.none": "No Solana wallet was found in this browser. Install one and switch it to devnet, or",
