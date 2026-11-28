@@ -195,7 +195,18 @@
       "appleIcon": { "size": 180 },
       "faviconIco": { "sizes": [16, 32, 48] },
       "gallery": { "width": 1280, "height": 800, "phoneScreen": { "width": 390, "height": 844 }, "maxBytes": 1000000 },
-      "banner": { "width": 1200, "height": 400, "scale": 2, "maxBytes": 1000000 }
+      "banner": { "width": 1200, "height": 400, "scale": 2, "maxBytes": 1000000 },
+      "manifest": {
+        "_doc": "/manifest.webmanifest (apps/web/src/app/manifest.ts): name and description from the locale files in the fallback language, theme and background colour = themeColor. icons are PNGs at /icons/icon-<size>.png and /icons/maskable-<size>.png (apps/web/public/icons), drawn from icon.svg by brand/render-icons.mjs: any = the rounded favicon square, maskable = full bleed with the mark scaled by maskableMarkScale so it stays inside the safe zone launchers crop to. The Android app (apps/android) takes its launcher icons from these files.",
+        "startUrl": "/",
+        "display": "standalone",
+        "icons": [
+          { "size": 192, "purpose": "any" },
+          { "size": 512, "purpose": "any" },
+          { "size": 512, "purpose": "maskable" }
+        ],
+        "maskableMarkScale": 0.75
+      }
     },
     "warrantyPage": {
       "_doc": "/w/[pda] and /semak. The card key travels in the URL fragment (#<keyFragment>=<base58 seed>) and never reaches the server; after activation the new key stays in this browser under storagePrefix + warranty address; it is written there as pending (suffix .pending, at most pendingKeysMax keys) before the activation is sent and promoted once the chain shows it as holder. After a failed or unconfirmed activation send the holder is read activationRecheck.tries times, waitMs apart, before the page says the result is not known yet. The timeline lists the latest timelineLimit transactions of the warranty; decoded events are cached per signature in memory (eventCacheSize). issueTypes are the claim categories offered to the buyer (labels: claim.issue.<type> in locales).",

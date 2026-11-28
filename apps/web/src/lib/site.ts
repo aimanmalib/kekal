@@ -28,6 +28,39 @@ export function robotsFile(env: Record<string, string | undefined> = process.env
 /** Browser bar colour (config web.site.themeColor, kept equal to the --paper token). Icons: app/icon.svg, app/apple-icon.png. */
 export const siteViewport: Viewport = { themeColor: siteConfig.themeColor };
 
+export interface ManifestIcon {
+  size: number;
+  purpose: string;
+}
+
+/** Public path of a manifest icon (apps/web/public/icons, drawn by brand/render-icons.mjs). */
+export const manifestIconPath = (icon: ManifestIcon): string => `/icons/${icon.purpose === "maskable" ? "maskable" : "icon"}-${icon.size}.png`;
+
+/**
+ * The web app manifest (config web.site.manifest): lets Android install the site, and is what the Android app
+ * (apps/android) is built from. Name and description in `lang`; both colours are the paper colour of the pages.
+ */
+export function webManifest(t: Translate, lang: Lang): MetadataRoute.Manifest {
+  const m = siteConfig.manifest;
+  return {
+    name: t("meta.title"),
+    short_name: t("app.name"),
+    description: t("meta.description"),
+    lang,
+    start_url: m.startUrl,
+    scope: "/",
+    display: m.display as "standalone",
+    background_color: siteConfig.themeColor,
+    theme_color: siteConfig.themeColor,
+    icons: m.icons.map((icon) => ({
+      src: manifestIconPath(icon),
+      sizes: `${icon.size}x${icon.size}`,
+      type: "image/png",
+      purpose: icon.purpose as "any" | "maskable",
+    })),
+  };
+}
+
 const ogLocale: Record<Lang, string> = { en: "en_US", ms: "ms_MY" };
 
 /** Path of the committed card (app/opengraph-image.png, served by the Next.js file convention). */

@@ -103,7 +103,7 @@ mkdir -p "$T/bin"
 printf '#!/bin/sh\necho "$*" >> "%s"\n[ "$1" = inspect ] && echo 127.0.0.1\nexit 0\n' "$T/docker.log" >"$T/bin/docker"
 chmod +x "$T/bin/docker"
 for p in $(python3 -c 'import json,sys; print(" ".join(json.load(open(sys.argv[1]))["smoke"]["paths"]))' "$ROOT/config/deploy.json"); do
-  [ "$p" = / ] || echo x >"$T/www${p}"
+  [ "$p" = / ] || { mkdir -p "$(dirname "$T/www${p}")"; echo x >"$T/www${p}"; }
 done
 smoke() { : >"$T/docker.log"; PATH="$T/bin:$PATH" SMOKE_HOST=127.0.0.1 SMOKE_PORT="$PORT" SMOKE_TIMEOUT=2 bash "$SMOKE" kekal:test >/dev/null 2>&1; }
 cleaned() { grep -q '^rm -fv kekal-smoke-' "$T/docker.log" && grep -q '^volume rm kekal-smoke-' "$T/docker.log"; }
