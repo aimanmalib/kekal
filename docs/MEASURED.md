@@ -274,3 +274,36 @@ whose read after "Send the claim" failed showed the claim form again.
 | Two demo runs at the same time, 18:57:34 to 18:58:52 | path B stopped after "Send the claim" | path B (WebKit, iPhone 13, English): paid, first click to paid 68.7 s; path C (Chromium, Malay): paid, 71.6 s |
 
 After both runs `/api/health` answered `ok: true`, `relayerFunded: true`, runs left 455 (demo seller) and 755 (relayer).
+
+## Voice (29 Nov 2026)
+
+ElevenLabs on the live site ([ADR 0038](decisions/0038-voice-elevenlabs.md)), measured with `curl` and the browser tests
+against kekal.sasateguh.com after the deploys of `fd1e3a5`, `688b583` and `fb0cdc9`. `<pda>` is a devnet warranty that was
+paid out in the demo.
+
+| Check | Command | Result |
+|---|---|---|
+| Voice switched on | `curl /api/health` | `features: ["supabase", "elevenlabs"]` |
+| Card read aloud, first request | `curl /api/warranty/<pda>/voice?lang=ms` | 200 in 1.96 s, 71.5 KB MP3, 8.9 s of speech, `x-voice-cache: miss` |
+| The same, again | same command | 200 in 0.09 s, `x-voice-cache: hit` (no new generation) |
+| What the voice says, heard back | ElevenLabs speech to text (Scribe) on the MP3 the site served | MS: "Waranti anda untuk penyaman udara 1.5 HP dipasang. Dibayar, kedai tidak menjawab. 25 QSD telah dibayar kepada kad ini." EN: "Your warranty for air conditioner 1.5 HP installed, paid. The shop went silent. 25K USD has been paid to this card." |
+| Token symbol | the symbol was heard as "QSD" / "25K USD", so the text now says the amount in words (`fb0cdc9`); heard back | "... dibayar kepada kad ini 25 dolar ujian." |
+| Spoken claim | `curl -F audio=@claim.mp3 -F lang=ms /api/warranty/<pda>/voice/claim` | 200 in 2.16 s, text returned: "Aircond saya tak sejuk langsung sejak semalam dan ada air menitis dari unit dalam rumah." (the spoken sentence, apart from one comma) |
+| Demo with voice on | `demo.spec.ts` path B, WebKit iPhone 13, live site | 1 passed, first click to paid 72.1 s; "Listen" shown under the paid card |
+| Microphone allowed for this site only | `curl -I /` | `permissions-policy: camera=(), microphone=(self), geolocation=()` |
+| Tests | `vitest run` in `apps/web` | 34 files, 307 tests passed (voice: narration EN/MS, cache, limits, speech to text request) |
+
+The spoken claim was tested with speech made by text to speech, not a human recording: it shows the pipeline works end
+to end, not how well it hears every accent.
+
+## Store on Supabase (29 Nov 2026)
+
+The live web app and keeper moved from SQLite to Supabase Postgres ([ADR 0039](decisions/0039-supabase-store-live.md)).
+
+| Check | Command | Result |
+|---|---|---|
+| Tables | the app's own migrations against the Supabase database | 4 applied: `0001_init`, `0002_session_nonces`, `0003_demo_sessions`, `0004_row_level_security.pg` |
+| Rows copied | SQLite snapshot (`VACUUM INTO`) into Postgres, before the switch and again after it | `warranty_meta` 31 = 31, `demo_sessions` 26 = 26, `counters` 79 = 79, `config` 1 = 1, other tables empty on both sides |
+| Store in use | `curl /api/health` | `dataBackend: "supabase"`, keeper heartbeat sent right after the switch |
+| Pages | `curl -w %{time_total}` | `/` 1.17 s, `/demo` 0.73 s, `/contoh` 0.11 s, `/semak` 0.10 s, `/kedai` 0.18 s, `/w/<pda>` 2.34 s (first read, with RPC calls), `/api/warranty/<pda>` 1.12 s |
+| Live demo on the new store | `demo.spec.ts` path B, WebKit iPhone 13 | 1 passed, first click to paid 71.4 s; its rows are in Postgres (`warranty_meta` 32, `demo_sessions` 27) |
