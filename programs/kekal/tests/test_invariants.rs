@@ -1,10 +1,12 @@
 //! Seeded random walks over the program's instructions, checking invariants I1 to I9 after every
 //! step. About one step in six is adversarial (I4, I9): it must fail and change nothing but the fee
 //! payer's balance. Size and replay: `KEKAL_FUZZ_SEEDS`, `KEKAL_FUZZ_STEPS`, `KEKAL_FUZZ_SEED`,
-//! `KEKAL_FUZZ_THREADS` (`common::walk::FuzzConfig`); a violation prints its seed and step.
+//! `KEKAL_FUZZ_THREADS`, `KEKAL_FUZZ_SECS` (`common::walk::FuzzConfig`); a violation prints its
+//! seed, its step and the command that replays it.
 
 mod common;
 
+use std::panic::{catch_unwind, AssertUnwindSafe};
 use std::time::Instant;
 
 use anchor_lang::prelude::Pubkey;
@@ -43,27 +45,10 @@ enum Kind {
 }
 use Kind::*;
 
+#[rustfmt::skip]
 const HONEST: [Kind; 20] = [
-    Issue,
-    Issue,
-    Deposit,
-    Withdraw,
-    Heartbeat,
-    Dormant,
-    File,
-    File,
-    Respond,
-    Respond,
-    Confirm,
-    Escalate,
-    Escalate,
-    Resolve,
-    Unanswered,
-    StaleDispute,
-    CloseStale,
-    Orphan,
-    Release,
-    Transfer,
+    Issue, Issue, Deposit, Withdraw, Heartbeat, Dormant, File, File, Respond, Respond, Confirm,
+    Escalate, Escalate, Resolve, Unanswered, StaleDispute, CloseStale, Orphan, Release, Transfer,
 ];
 
 /// One instruction ready to send. `role` is the signer the program checks (owner, holder,
@@ -574,6 +559,9 @@ impl Walk {
             .map(|w| w.key)
             .collect();
         let x = self.stranger.pubkey();
+        // Dismissing a dispute pays nothing: the program never reads the payout vault and holder
+        // there (it only creates the named token account, paid by the fee payer).
+        let pays = !(a.name == "resolve_dispute" && a.ix.data.get(8) == Some(&0));
         let mut out = Vec::new();
         for meta in a.ix.accounts.iter().filter(|m| !m.is_signer) {
             let k = meta.pubkey;
@@ -581,10 +569,10 @@ impl Walk {
                 let rest: Vec<Pubkey> = list.iter().copied().filter(|p| *p != k).collect();
                 rng.pick(&rest)
             };
-            let holder = self.m.warranties.iter().any(|w| w.holder.pubkey() == k);
+            let holder = pays && self.m.warranties.iter().any(|w| w.holder.pubkey() == k);
             let (to, what) = if shops.contains(&k) && a.name != "declare_dormant" {
                 (other(&shops, &mut self.rng), "another shop")
-            } else if vaults.contains(&k) {
+            } else if vaults.contains(&k) && pays {
                 (other(&vaults, &mut self.rng), "another shop's vault")
             } else if self.m.warranties.iter().any(|w| w.key == k) {
                 (other(&others, &mut self.rng), "another warranty")
@@ -679,5 +667,96 @@ fn invariants_hold_over_seeded_random_walks() {
         taken[0] == WARRANTY_EDGES.len() && taken[2] == SHOP_EDGES.len(),
         "edges: {taken:?}"
     );
-    assert!(taken[1] >= 11, "claim edges taken: {}", taken[1]);
+    assert!(taken[1] >= 10, "claim edges taken: {}", taken[1]);
+}
+
+/// Plants a fault as if the step's transaction (accepted or refused) had made it, and asserts that
+/// the checks stop with a message containing `tag`. The planted accounts are put back afterwards.
+fn caught(walk: &mut Walk, ok: bool, tag: &str, plant: impl FnOnce(&mut Env)) {
+    let saved = walk.env.svm.accounts_db().inner.clone();
+    let before = walk.env.world();
+    plant(&mut walk.env);
+    let after = walk.env.world();
+    let signers = vec![walk.stranger.pubkey()];
+    let logs = String::new();
+    let sent = Sent {
+        name: "token_transfer",
+        ok,
+        fee: 0,
+        signers,
+        logs,
+    };
+    let tx = StepTx {
+        sent,
+        shop: 0,
+        warranty: None,
+    };
+    let (m, now) = (&mut walk.m, walk.now);
+    let check = || m.check(now, &before, &after, Some(&tx), &mut Tally::default());
+    let err = catch_unwind(AssertUnwindSafe(check)).expect_err(tag);
+    let msg = err.downcast_ref::<String>().cloned().unwrap_or_default();
+    assert!(msg.contains(tag), "expected {tag}, got: {msg}");
+    for k in before.changed(&after) {
+        walk.env
+            .svm
+            .set_account(k, saved[&k].clone().into())
+            .unwrap();
+    }
+}
+
+/// The checks are not vacuous: each fault below, planted after 80 steps of a walk, is caught by
+/// the invariant named.
+#[test]
+fn planted_faults_are_caught() {
+    let mut walk = Walk::new(7);
+    for _ in 0..80 {
+        walk.step();
+    }
+    assert!(!walk.m.warranties.is_empty(), "the walk issued no warranty");
+    let (w0, shop0, vault0) = (
+        walk.m.warranties[0].key,
+        walk.m.shops[0].key,
+        walk.m.shops[0].vault,
+    );
+    let (st, x) = (walk.m.stranger_token, walk.stranger.pubkey());
+    caught(&mut walk, true, "I5: tokens created or lost", |e| {
+        e.edit(&st, |a| add_tokens(a, 1))
+    });
+    caught(&mut walk, true, "I5: vault of shop 0", |e| {
+        e.edit(&st, |a| add_tokens(a, -1));
+        e.edit(&vault0, |a| add_tokens(a, 1));
+    });
+    caught(
+        &mut walk,
+        true,
+        "I5: token_transfer created or lost lamports",
+        |e| e.edit(&x, |a| a.lamports += 1),
+    );
+    caught(
+        &mut walk,
+        true,
+        "I5: token_transfer took lamports from",
+        |e| {
+            e.edit(&shop0, |a| a.lamports -= 1);
+            e.edit(&x, |a| a.lamports += 1);
+        },
+    );
+    caught(
+        &mut walk,
+        false,
+        "I4: refused token_transfer changed",
+        |e| e.poke::<Shop>(&shop0, |s| s.profile_hash = [0xEE; 32]),
+    );
+    caught(&mut walk, true, "I8: books of shop 0", |e| {
+        e.poke::<Shop>(&shop0, |s| s.paid_count += 1)
+    });
+    caught(
+        &mut walk,
+        true,
+        "I7: warranty 0 changed a field fixed at issue",
+        |e| e.poke::<Warranty>(&w0, |w| w.expires_at += 1),
+    );
+    caught(&mut walk, true, "I6: holder of warranty 0 moved", |e| {
+        e.poke::<Warranty>(&w0, |w| w.holder = Pubkey::new_unique())
+    });
 }

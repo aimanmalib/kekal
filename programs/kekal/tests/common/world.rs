@@ -9,7 +9,7 @@ use anchor_lang::{
     AccountDeserialize,
 };
 use anchor_spl::token::spl_token;
-use solana_account::ReadableAccount;
+use solana_account::{Account, ReadableAccount};
 use solana_keypair::Keypair;
 use solana_message::{Message, VersionedMessage};
 use solana_signer::Signer;
@@ -152,11 +152,24 @@ impl Env {
         }
     }
 
+    /// Rewrites an account in place (used to plant faults the checks must catch).
+    pub fn edit(&mut self, key: &Pubkey, f: impl FnOnce(&mut Account)) {
+        let mut acc = self.svm.get_account(key).unwrap();
+        f(&mut acc);
+        self.svm.set_account(*key, acc).unwrap();
+    }
+
     /// Whether the transaction would succeed now; nothing is written.
     pub fn would_pass(&self, ixs: &[Instruction], signers: &[&Keypair]) -> bool {
         let (tx, _) = self.signed(ixs, signers);
         self.svm.simulate_transaction(tx).is_ok()
     }
+}
+
+/// Adds `d` to the amount of a packed SPL token account.
+pub fn add_tokens(acc: &mut Account, d: i64) {
+    let amount = u64::from_le_bytes(acc.data[64..72].try_into().unwrap());
+    acc.data[64..72].copy_from_slice(&amount.wrapping_add_signed(d).to_le_bytes());
 }
 
 /// Copy of `ix` with every account `from` replaced by `to`.
