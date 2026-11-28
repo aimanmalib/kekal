@@ -1,0 +1,22 @@
+# Changelog
+
+All notable changes to this project are listed here. The format follows
+[Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
+
+## [0.1.0] - 2026-11-29
+
+The version submitted to the Dev3pack Global Hackathon (27–29 Nov 2026).
+
+### Added
+
+- An Anchor program on Solana devnet with 20 instructions and 72 program tests. A shop locks a reserve for each warranty;
+  the buyer is paid when the shop misses a claim deadline or stops checking in; the reserve returns to the shop when a
+  warranty ends with no claim.
+- The web app at kekal.sasateguh.com: the shop board, a QR warranty card for buyers with no wallet, a no-wallet demo and
+  finished examples of all five paths, in English and Malay.
+- A fee relayer and a keeper, so buyers pay no fees and the steps anyone may send are sent on time.
+- Built during the hackathon: a public page for each shop (`/kedai/<owner>`) with its locked reserve, live warranties
+  and last check-in.
+- A demo video narrated by an AI clone of the builder's voice.
+
+[0.1.0]: https://github.com/aimanmalib/kekal/releases/tag/v0.1.0

@@ -8,10 +8,10 @@
 **The warranty that outlives the shop.** For each sale a shop locks a small reserve in a Solana program. If the shop goes
 silent, the buyer is paid.
 
-<p align="center"><img src="docs/media/demo-paid.gif" width="300" alt="The no-wallet demo on an iPhone, live on Solana devnet: the shop does not answer the claim in time, anyone may pay the card holder, the button is pressed and 25.00 kUSD reaches the buyer's card."><br><sub>The no-wallet demo on an iPhone, recorded on the live site (devnet), sped up while the shop's answer window runs out.</sub></p>
-
 Submitted to the Dev3pack Global Hackathon (27–29 Nov 2026). Built in Malaysia by Aiman Malib.
 Ringkasan Bahasa Melayu: see the last section, [Bahasa Melayu](#bahasa-melayu).
+
+<p align="center"><img src="docs/media/demo-paid.gif" width="300" alt="The no-wallet demo on an iPhone, live on Solana devnet: the shop does not answer the claim in time, anyone may pay the card holder, the button is pressed and 25.00 kUSD reaches the buyer's card."><br><sub>The no-wallet demo on an iPhone, recorded on the live site (devnet), sped up while the shop's answer window runs out.</sub></p>
 
 ## Why
 
