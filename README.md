@@ -69,8 +69,11 @@ The parts around the program (web app, fee relayer, keeper) and the money flow a
   tests. Music: Sascha Ende, ende.app (CC BY 4.0) ([measurements](docs/MEASURED.md#demo-video-29-nov-2026)).
 - **Built during the hackathon:** a public page for each shop, [`/kedai/<owner>`](https://kekal.sasateguh.com/kedai/HL5rXKX63SEPURLxuWhjvwZFjuiEamqFsdRciqGaMhm8)
   (see the table under [Built during the hackathon](#built-during-the-hackathon)).
-- **Integrations:** none. The site runs on its own SQLite store; a Postgres store is written and tested
-  (see Tests) but not switched on.
+- **Integrations:** [Supabase](https://supabase.com) Postgres is the live store for the web app and the keeper
+  ([ADR 0039](docs/decisions/0039-supabase-store-live.md)). [ElevenLabs](https://elevenlabs.io) reads each warranty card
+  aloud and turns a spoken claim into text, in English and Malay, with a stock voice
+  ([ADR 0038](docs/decisions/0038-voice-elevenlabs.md)). [`/api/health`](https://kekal.sasateguh.com/api/health) lists
+  both under `features`.
 
 ## Try it
 
@@ -223,6 +226,9 @@ Kick Off was on 27 Nov 2026 at 15:00 UTC. The tag
 | 27 Nov | Public shop page [`/kedai/<owner>`](https://kekal.sasateguh.com/kedai/HL5rXKX63SEPURLxuWhjvwZFjuiEamqFsdRciqGaMhm8): before buying, anyone sees the reserve a shop has locked, its live warranties, its last and next check-in, the claim windows and the arbiter, each figure linked to the explorer, with a QR slip to print on a quote. Linked from the warranty page and the shop board; no program change | `114a049`, `93d656a` |
 | 27 Nov | The live demo holds up when several people use it at once: reads of one warranty are shared and reused for two seconds (two RPC calls per repeat read instead of seven or more), a rate-limited RPC gives 503 with Retry-After instead of 502, and `/demo` keeps checking after a failed read instead of showing the claim form again. Eight simultaneous reads: 8 × 200; two demo runs at once both paid. No program change | `d98dca8`, `cd37d93` |
 | 28 Nov | Demo video cut 4: a phone scene of the public shop page with its own narration line, the home page re-filmed from the live site, a louder mix; the How it works screens on the home page load with the page | `da21685`, `88fd188`, `80ba3d8` |
+| 29 Nov | Demo video narrated by an AI clone of my voice with a music bed, a recording of the demo under the README title, contributing guide, security policy and changelog, release `v0.1.0` | `c394ce5` to `0eccdf5` |
+| 29 Nov | Voice with ElevenLabs: **Listen** reads the warranty card aloud in English or Malay, and **Say the fault** turns a spoken claim into text the buyer checks and edits before filing it. A stock voice; each text is generated once and cached; daily limits. No program change | `fd1e3a5` |
+| 29 Nov | The live site and keeper moved to the Supabase Postgres store: the adapter from 25 Nov switched on, rows copied from SQLite with matching counts, the live demo run again to the payout | configuration only |
 
 ## Related work
 
@@ -256,6 +262,8 @@ The full list, with the threat model behind it, is in [`docs/SECURITY.md`](docs/
   shop decision.
 - **The QR card is a bearer key.** Whoever holds the card can claim. A lost card can be moved to a new key with
   `transfer_holder` only while the old key is still at hand.
+- **Voice goes through a provider.** The read-aloud text and a spoken claim are sent to ElevenLabs; the recording is not
+  kept by Kekal, and voice stops at a daily limit.
 
 ## AI disclosure
 
@@ -263,7 +271,8 @@ I write software for small businesses in Malaysia. Rust and Solana are new to me
 were produced with AI coding agents (Claude Code) that I run on my own server, and checked by separate AI review sessions.
 I am responsible for this project. [AI_USAGE.md](AI_USAGE.md) lists the tools, what the AI produced, what I did,
 how the work was checked and the limits of that review. The demo video is narrated by an AI clone of my own voice
-(ElevenLabs), made from my recordings; its music is by Sascha Ende, ende.app (CC BY 4.0).
+(ElevenLabs), made from my recordings; its music is by Sascha Ende, ende.app (CC BY 4.0). On the site, the read-aloud
+card uses a stock ElevenLabs voice, never my clone, and is labelled as an AI voice.
 
 ## License
 
@@ -279,4 +288,6 @@ Program itu, bukan kedai, yang memegang wang tersebut dan menguatkuasakan tiga p
 Pembeli hanya memegang kad QR; tiada dompet, tiada yuran. Tuntutan yang ditolak boleh dibawa kepada penimbang tara bernama.
 Keadaan kini: program sudah dipasang di devnet (alamat di atas) dan kelima-lima laluan lulus di sana. Demo tanpa dompet
 di laman hidup berjalan atas devnet: https://kekal.sasateguh.com/demo (`?lang=ms` untuk Bahasa Melayu). Hanya untuk devnet.
+Kad waranti boleh dibacakan dalam Bahasa Melayu atau Inggeris, dan pembeli boleh menyebut kerosakan untuk tuntutan (ElevenLabs,
+suara stok). Data luar rantaian disimpan dalam Postgres Supabase.
 Butiran penuh, arahan menjalankan dan had projek ada dalam bahagian bahasa Inggeris di atas. Lesen MIT.

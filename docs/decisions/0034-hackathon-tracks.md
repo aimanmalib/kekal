@@ -35,6 +35,9 @@ the code depends on it.
 A partner track is added only when its integration runs on the live site, appears in `/api/health` `features`, and is
 described in the README under Integrations with where it lives in the code.
 
+Update 29 Nov 2026: ElevenLabs ([ADR 0038](0038-voice-elevenlabs.md)) and Supabase ([ADR 0039](0039-supabase-store-live.md))
+now run on the live site and appear in `/api/health` `features`, so their tracks are entered under the rule above.
+
 ## Consequences
 
 - The README "Integrations: none" line, `/api/health` and the submission form say the same thing.

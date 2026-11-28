@@ -3,6 +3,17 @@
 All notable changes to this project are listed here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## [Unreleased]
+
+### Added
+
+- Voice with ElevenLabs: the warranty card read aloud in English or Malay, and a spoken claim turned into text the buyer
+  checks before filing (ADR 0038).
+
+### Changed
+
+- The live site and keeper run on the Supabase Postgres store (ADR 0039).
+
 ## [0.1.0] - 2026-11-29
 
 The version submitted to the Dev3pack Global Hackathon (27–29 Nov 2026).
