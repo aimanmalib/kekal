@@ -3,7 +3,9 @@
 All notable changes to this project are listed here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
-## [Unreleased]
+## [0.2.0] - 2026-11-29
+
+Voice, Supabase and Solana Mobile, added after the first submission and before the edit deadline.
 
 ### Added
 
@@ -33,4 +35,5 @@ The version submitted to the Dev3pack Global Hackathon (27–29 Nov 2026).
   and last check-in.
 - A demo video narrated by an AI clone of the builder's voice.
 
+[0.2.0]: https://github.com/aimanmalib/kekal/releases/tag/v0.2.0
 [0.1.0]: https://github.com/aimanmalib/kekal/releases/tag/v0.1.0
