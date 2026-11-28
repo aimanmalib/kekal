@@ -31,7 +31,10 @@ r, m = h["routers"], h["middlewares"]
 assert "kekal-nocache" in r["kekal"]["middlewares"] and "kekal-compress" in r["kekal"]["middlewares"]
 assert "kekal-nocache" not in r["kekal-static"]["middlewares"]
 assert "no-transform" in m["kekal-nocache"]["headers"]["customResponseHeaders"]["Cache-Control"]
-assert "frame-ancestors 'none'" in m["kekal-headers"]["headers"]["contentSecurityPolicy"]
+csp = m["kekal-headers"]["headers"]["contentSecurityPolicy"]
+assert "frame-ancestors 'none'" in csp
+connect = next(d for d in csp.split(";") if d.strip().startswith("connect-src")).split()
+assert "ws://localhost:*" in connect and "http://localhost" in connect, "Mobile Wallet Adapter needs the phone's local wallet socket"
 assert h["services"]["kekal-svc"]["loadBalancer"]["servers"][0]["url"].startswith("http://kekal-web:")
 PY
 pass "route template: valid YAML, pages no-transform, static assets keep their caching"

@@ -1,5 +1,6 @@
 import type { RuntimeCluster } from "./config";
 import { NO_FUNDS, type Funds } from "./relay/funded";
+import { webConfig } from "./web-config";
 
 export interface Health {
   ok: boolean;
@@ -21,9 +22,12 @@ export interface Health {
 
 export const KEEPER_LAST_RUN_KEY = "keeper_last_run";
 
-/** Optional integrations live in this process. Only those whose code runs here are listed. */
-export function liveFeatures(dataBackend: string): string[] {
-  return dataBackend === "supabase" ? ["supabase"] : [];
+/**
+ * Optional integrations live in this process. Only those whose code runs here are listed: the Postgres store, and the
+ * Solana Mobile Wallet Adapter entry this server's pages register on Android (web.mobileWallet.enabled).
+ */
+export function liveFeatures(dataBackend: string | null, mobileWallet: boolean = webConfig.mobileWallet.enabled): string[] {
+  return [...(dataBackend === "supabase" ? ["supabase"] : []), ...(mobileWallet ? ["solana-mobile"] : [])];
 }
 
 export async function buildHealth(
@@ -36,7 +40,7 @@ export async function buildHealth(
     cluster: cluster.name,
     programId: cluster.programId,
     program: cluster.deployed ? ("deployed" as const) : ("not_deployed" as const),
-    features: store instanceof Error ? [] : liveFeatures(store.backend),
+    features: liveFeatures(store instanceof Error ? null : store.backend),
     relayerFunded,
     runsLeft,
     balancesSol,

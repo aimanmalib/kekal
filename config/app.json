@@ -299,11 +299,16 @@
       "postgres": { "urlEnv": "SUPABASE_DB_URL", "maxConnections": 4, "connectTimeoutSecs": 10, "idleTimeoutSecs": 60, "ssl": "require", "prepare": false }
     },
     "health": {
-      "_doc": "GET /api/health. relayerFunded is true when the relay.keyRole key holds at least relayerMinSol, false below it, null when the key is not loaded or no RPC endpoint answered. Both balances are read in one RPC call at most once per balanceCacheSecs per process (the site shares its IP and the public endpoints' rate limit with the demo and the keeper). features lists the optional integrations live in this deployment (supabase when the data backend is Postgres). runsLeft is each key's balance divided by runCostSol (devnet SOL one demo run costs that key: path C for the demo seller, the dearer of paths B and C for the relayer, measured in docs/MEASURED.md); balancesSol is the balance itself; both null when the key is not loaded or no RPC endpoint answered. deploy/uptime.sh warns once a day when either is below minRuns.",
+      "_doc": "GET /api/health. relayerFunded is true when the relay.keyRole key holds at least relayerMinSol, false below it, null when the key is not loaded or no RPC endpoint answered. Both balances are read in one RPC call at most once per balanceCacheSecs per process (the site shares its IP and the public endpoints' rate limit with the demo and the keeper). features lists the optional integrations live in this deployment (supabase when the data backend is Postgres; solana-mobile when mobileWallet.enabled). runsLeft is each key's balance divided by runCostSol (devnet SOL one demo run costs that key: path C for the demo seller, the dearer of paths B and C for the relayer, measured in docs/MEASURED.md); balancesSol is the balance itself; both null when the key is not loaded or no RPC endpoint answered. deploy/uptime.sh warns once a day when either is below minRuns.",
       "relayerMinSol": 0.5,
       "balanceCacheSecs": 300,
       "minRuns": 50,
       "runCostSol": { "demoSeller": 0.0053, "relayer": 0.0032 }
+    },
+    "mobileWallet": {
+      "_doc": "Solana Mobile Wallet Adapter (ADR 0040). In an Android browser and in the Android app, the /kedai and /timbang wallet picker adds a Mobile Wallet Adapter entry that opens a wallet app on the phone (the Seed Vault Wallet on a Seeker, Phantom, Solflare) for the cluster chain. Not offered on desktop or iOS, nor inside an in-app WebView. The wallet shows app.name, the site url and identityIcon (a path relative to the site url) when it asks to connect. enabled false = no entry, and solana-mobile leaves /api/health features.",
+      "enabled": true,
+      "identityIcon": "icons/icon-192.png"
     }
   }
 }

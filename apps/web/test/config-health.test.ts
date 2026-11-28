@@ -54,9 +54,15 @@ describe("buildHealth", () => {
     expect(await buildHealth(cluster, new Error("x"), async () => funds)).toMatchObject({ ok: false, ...funds });
   });
   it("lists supabase as a live feature only on the Postgres backend", async () => {
-    expect(liveFeatures("sqlite")).toEqual([]);
-    expect(liveFeatures("supabase")).toEqual(["supabase"]);
-    expect((await buildHealth(cluster, store(null))).features).toEqual([]);
+    expect(liveFeatures("sqlite", false)).toEqual([]);
+    expect(liveFeatures("supabase", false)).toEqual(["supabase"]);
+  });
+  it("lists solana-mobile while the Mobile Wallet Adapter entry is switched on, also when the store is down", async () => {
+    expect(liveFeatures("sqlite", true)).toEqual(["solana-mobile"]);
+    expect(liveFeatures("supabase", true)).toEqual(["supabase", "solana-mobile"]);
+    const expected = app.web.mobileWallet.enabled ? ["solana-mobile"] : [];
+    expect((await buildHealth(cluster, store(null))).features).toEqual(expected);
+    expect((await buildHealth(cluster, new Error("x"))).features).toEqual(expected);
   });
   it("health limits are sane", () => {
     expect(app.web.health.relayerMinSol).toBeGreaterThan(0);

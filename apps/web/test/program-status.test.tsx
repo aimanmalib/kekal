@@ -207,7 +207,7 @@ describe("/contoh, /kedai and the wallet picker while the program is missing", (
   });
   it("the wallet picker offers the no-wallet demo only when it is open", () => {
     const picker = (demoOpen: boolean) =>
-      renderToStaticMarkup(<WalletPicker t={translator("en")} wallets={[]} failed={false} demoOpen={demoOpen} onPick={() => undefined} />);
+      renderToStaticMarkup(<WalletPicker t={translator("en")} wallets={[]} failed={null} demoOpen={demoOpen} onPick={() => undefined} />);
     expect(picker(false)).not.toContain('href="/demo"');
     expect(picker(false)).toContain(en["wallet.nonePending"]);
     expect(picker(true)).toContain('href="/demo"');

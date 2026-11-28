@@ -234,6 +234,8 @@
   "wallet.tryDemo": "cuba demo tanpa dompet.",
   "wallet.nonePending": "Tiada dompet Solana ditemui dalam pelayar ini. Pasang satu dan tukar ke devnet.",
   "wallet.failed": "Dompet tidak bersambung. Buka, buka kunci dan cuba lagi.",
+  "wallet.mobileHint": "Pada telefon Android, Mobile Wallet Adapter membuka aplikasi dompet Solana yang dipasang pada telefon, seperti Seed Vault Wallet pada Seeker, Phantom atau Solflare. Tukar dompet ke devnet dahulu.",
+  "wallet.noApp": "Tiada aplikasi dompet pada telefon ini yang menjawab. Pasang aplikasi dompet Solana yang menyokong Mobile Wallet Adapter (contohnya Phantom atau Solflare), tukar ke devnet dan cuba lagi.",
   "wallet.connected": "Disambung dengan {name}:",
   "wallet.disconnect": "Putuskan",
   "kedai.title": "Papan kedai",

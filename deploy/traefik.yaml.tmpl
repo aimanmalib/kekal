@@ -4,8 +4,11 @@
 # recompresses it; the `compress` middleware here compresses it instead (floor lowered so small pages are included).
 # Next.js build assets under /_next/static are content-hashed: a separate router keeps their own immutable caching. The security
 # headers apply to every response. The CSP allows only this origin plus the Solana RPC hosts in @CONNECT_SRC@
-# (the browser reads the chain through /api/rpc, so the list is normally just 'self'). Next.js inlines its
-# bootstrap scripts, hence 'unsafe-inline' for scripts; there is no third-party script on the site.
+# (the browser reads the chain through /api/rpc, so the list is normally just 'self'). On an Android phone the Mobile
+# Wallet Adapter (ADR 0040) talks to the wallet app over a WebSocket on the phone itself (ws://localhost:<port>), and
+# requests http://localhost once to bring up Chrome's local network access prompt; connect-src allows those two and
+# nothing else on localhost. Next.js inlines its bootstrap scripts, hence 'unsafe-inline' for scripts; there is no
+# third-party script on the site.
 http:
   routers:
     kekal:
@@ -41,7 +44,7 @@ http:
         contentTypeNosniff: true
         referrerPolicy: strict-origin-when-cross-origin
         frameDeny: true
-        contentSecurityPolicy: "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self' @CONNECT_SRC@; frame-ancestors 'none'; base-uri 'self'; form-action 'self'; object-src 'none'"
+        contentSecurityPolicy: "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self' ws://localhost:* http://localhost @CONNECT_SRC@; frame-ancestors 'none'; base-uri 'self'; form-action 'self'; object-src 'none'"
         customResponseHeaders:
           Permissions-Policy: "camera=(), microphone=(), geolocation=()"
     kekal-nocache:
