@@ -158,8 +158,8 @@ describe("cache folder", () => {
 
 describe("health features", () => {
   it("lists elevenlabs only when its key is set", () => {
-    expect(liveFeatures("sqlite", false)).toEqual([]);
-    expect(liveFeatures("supabase", true)).toEqual(["supabase", "elevenlabs"]);
-    expect(liveFeatures("sqlite", true)).toEqual(["elevenlabs"]);
+    expect(liveFeatures("sqlite", { voice: false, mobileWallet: false })).toEqual([]);
+    expect(liveFeatures("supabase", { voice: true, mobileWallet: false })).toEqual(["supabase", "elevenlabs"]);
+    expect(liveFeatures("sqlite", { voice: true, mobileWallet: true })).toEqual(["elevenlabs", "solana-mobile"]);
   });
 });

@@ -10,7 +10,7 @@ their own.
 flowchart LR
   subgraph Browser
     Card["Warranty page /w<br/>(card key in the URL fragment)"]
-    Board["Shop board /kedai<br/>Arbiter board /timbang<br/>(standard wallet)"]
+    Board["Shop board /kedai<br/>Arbiter board /timbang<br/>(standard wallet; Mobile Wallet<br/>Adapter on Android)"]
     Demo["/demo and /contoh<br/>(no wallet)"]
   end
   subgraph Server["Web app (Next.js)"]
@@ -41,6 +41,7 @@ flowchart LR
 | Server package | `packages/server` | Store interface (SQLite, or Postgres by `DATA_BACKEND`; ADR 0022), cluster settings, RPC failover, key loading by role, demo chain steps. | loads by role name |
 | Web app | `apps/web` | Pages, relayer, broadcast endpoint, read proxy, demo API, wallet sessions. | relayer, demo seller, demo arbiter |
 | Keeper | `apps/keeper` | Every few seconds: heartbeats the demo shop, declares lapsed shops dormant, sends each due permissionless step. | relayer (fee payer only) |
+| Android app | `apps/android` | The live site as a Trusted Web Activity (Bubblewrap project file); `/.well-known/assetlinks.json` ties it to the site (ADR 0040). | none (its signing key stays outside the repository) |
 
 Values the parts read (windows, limits, allowed instructions, quotas, RPC list, intervals) live in `config/app.json`.
 Text lives in `locales/`. Decisions are in [`docs/decisions/`](decisions/).

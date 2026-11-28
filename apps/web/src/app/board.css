@@ -127,6 +127,11 @@
   margin: 0;
 }
 
+/* Android: the line under the Mobile Wallet Adapter entry keeps a gap from the button (ADR 0040). */
+.wallet-picker .wallet-hint {
+  margin-top: var(--space-2);
+}
+
 .claim-list,
 .card-list,
 .home-links {

@@ -215,7 +215,18 @@
       "appleIcon": { "size": 180 },
       "faviconIco": { "sizes": [16, 32, 48] },
       "gallery": { "width": 1280, "height": 800, "phoneScreen": { "width": 390, "height": 844 }, "maxBytes": 1000000 },
-      "banner": { "width": 1200, "height": 400, "scale": 2, "maxBytes": 1000000 }
+      "banner": { "width": 1200, "height": 400, "scale": 2, "maxBytes": 1000000 },
+      "manifest": {
+        "_doc": "/manifest.webmanifest (apps/web/src/app/manifest.ts): name and description from the locale files in the fallback language, theme and background colour = themeColor. icons are PNGs at /icons/icon-<size>.png and /icons/maskable-<size>.png (apps/web/public/icons), drawn from icon.svg by brand/render-icons.mjs: any = the rounded favicon square, maskable = full bleed with the mark scaled by maskableMarkScale so it stays inside the safe zone launchers crop to. The Android app (apps/android) takes its launcher icons from these files.",
+        "startUrl": "/",
+        "display": "standalone",
+        "icons": [
+          { "size": 192, "purpose": "any" },
+          { "size": 512, "purpose": "any" },
+          { "size": 512, "purpose": "maskable" }
+        ],
+        "maskableMarkScale": 0.75
+      }
     },
     "warrantyPage": {
       "_doc": "/w/[pda] and /semak. The card key travels in the URL fragment (#<keyFragment>=<base58 seed>) and never reaches the server; after activation the new key stays in this browser under storagePrefix + warranty address; it is written there as pending (suffix .pending, at most pendingKeysMax keys) before the activation is sent and promoted once the chain shows it as holder. After a failed or unconfirmed activation send the holder is read activationRecheck.tries times, waitMs apart, before the page says the result is not known yet. The timeline lists the latest timelineLimit transactions of the warranty; decoded events are cached per signature in memory (eventCacheSize). issueTypes are the claim categories offered to the buyer (labels: claim.issue.<type> in locales).",
@@ -308,11 +319,23 @@
       "postgres": { "urlEnv": "SUPABASE_DB_URL", "maxConnections": 4, "connectTimeoutSecs": 10, "idleTimeoutSecs": 60, "ssl": "require", "prepare": false }
     },
     "health": {
-      "_doc": "GET /api/health. relayerFunded is true when the relay.keyRole key holds at least relayerMinSol, false below it, null when the key is not loaded or no RPC endpoint answered. Both balances are read in one RPC call at most once per balanceCacheSecs per process (the site shares its IP and the public endpoints' rate limit with the demo and the keeper). features lists the optional integrations live in this deployment (supabase when the data backend is Postgres). runsLeft is each key's balance divided by runCostSol (devnet SOL one demo run costs that key: path C for the demo seller, the dearer of paths B and C for the relayer, measured in docs/MEASURED.md); balancesSol is the balance itself; both null when the key is not loaded or no RPC endpoint answered. deploy/uptime.sh warns once a day when either is below minRuns.",
+      "_doc": "GET /api/health. relayerFunded is true when the relay.keyRole key holds at least relayerMinSol, false below it, null when the key is not loaded or no RPC endpoint answered. Both balances are read in one RPC call at most once per balanceCacheSecs per process (the site shares its IP and the public endpoints' rate limit with the demo and the keeper). features lists the optional integrations live in this deployment (supabase when the data backend is Postgres; solana-mobile when mobileWallet.enabled). runsLeft is each key's balance divided by runCostSol (devnet SOL one demo run costs that key: path C for the demo seller, the dearer of paths B and C for the relayer, measured in docs/MEASURED.md); balancesSol is the balance itself; both null when the key is not loaded or no RPC endpoint answered. deploy/uptime.sh warns once a day when either is below minRuns.",
       "relayerMinSol": 0.5,
       "balanceCacheSecs": 300,
       "minRuns": 50,
       "runCostSol": { "demoSeller": 0.0053, "relayer": 0.0032 }
+    },
+    "mobileWallet": {
+      "_doc": "Solana Mobile Wallet Adapter (ADR 0040). In an Android browser and in the Android app, the /kedai and /timbang wallet picker adds a Mobile Wallet Adapter entry that opens a wallet app on the phone (the Seed Vault Wallet on a Seeker, Phantom, Solflare) for the cluster chain. Not offered on desktop or iOS, nor inside an in-app WebView. The wallet shows app.name, the site url and identityIcon (a path relative to the site url) when it asks to connect. enabled false = no entry, and solana-mobile leaves /api/health features.",
+      "enabled": true,
+      "identityIcon": "icons/icon-192.png"
+    },
+    "android": {
+      "_doc": "The Android app (apps/android, a Trusted Web Activity of the site, ADR 0040). /.well-known/assetlinks.json states that packageName, signed with a certificate whose SHA-256 is in sha256CertFingerprints, may open this site full screen without a browser bar. Must match packageId and fingerprints in apps/android/twa-manifest.json (a test checks). An empty fingerprint list serves an empty statement list.",
+      "packageName": "com.sasateguh.kekal",
+      "sha256CertFingerprints": [
+        "09:55:90:63:08:C1:63:57:EA:3B:7A:F9:E1:75:D6:BB:72:1B:66:40:75:56:FA:BA:A7:DD:8F:84:BE:EE:4F:0A"
+      ]
     }
   }
 }

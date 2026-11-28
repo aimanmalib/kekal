@@ -234,6 +234,8 @@
   "wallet.tryDemo": "try the demo without a wallet.",
   "wallet.nonePending": "No Solana wallet was found in this browser. Install one and switch it to devnet.",
   "wallet.failed": "The wallet did not connect. Open it, unlock it and try again.",
+  "wallet.mobileHint": "On an Android phone, Mobile Wallet Adapter opens a Solana wallet app installed on the phone, such as the Seed Vault Wallet on a Seeker, Phantom or Solflare. Switch the wallet to devnet first.",
+  "wallet.noApp": "No wallet app on this phone answered. Install a Solana wallet app that supports Mobile Wallet Adapter (for example Phantom or Solflare), switch it to devnet and try again.",
   "wallet.connected": "Connected with {name}:",
   "wallet.disconnect": "Disconnect",
   "kedai.title": "Shop board",

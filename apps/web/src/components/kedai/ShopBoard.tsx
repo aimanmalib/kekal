@@ -35,13 +35,15 @@ export interface BoardSettings {
   keyFragment: string;
   explorerTx: string;
   card: CardSize;
+  /** Mobile Wallet Adapter identity without the app name (the board adds it); null when switched off in config. */
+  mobileWallet: { uri: string; icon: string } | null;
 }
 
 const KNOWN = new Set(["wallet_declined", "wallet_no_account", "network", "send_failed", "failed_on_chain", "not_confirmed", "rate_ip"]);
 
 export function ShopBoard({ lang, settings: s }: { lang: Lang; settings: BoardSettings }) {
   const t = translator(lang);
-  const { wallets, connected, connect, disconnect, failed } = useWallet(s.chain);
+  const { wallets, connected, connect, disconnect, failed } = useWallet(s.chain, s.mobileWallet && { ...s.mobileWallet, name: t("app.name") });
   const [board, setBoard] = useState<Board | null>(null);
   const [loadError, setLoadError] = useState(false);
   const [held, setHeld] = useState<bigint | null>(null);
