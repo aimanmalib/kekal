@@ -13,6 +13,7 @@ import { readTerms } from "@/lib/warranty/terms";
 import type { WarrantyView } from "@/lib/warranty/view";
 import { webConfig } from "@/lib/web-config";
 import { ClaimForm } from "../warranty/HolderForms";
+import { ListenButton } from "../warranty/ListenButton";
 import { WarrantyCard } from "../WarrantyCard";
 
 export interface DemoSettings {
@@ -23,6 +24,9 @@ export interface DemoSettings {
   claimIssue: string;
   issueTypes: string[];
   claimMaxChars: number;
+  /** Voice is on in this deployment (ADR 0038): the card can be read aloud and the fault said instead of typed. */
+  voice: boolean;
+  voiceMaxSecs: number;
   confirmPollMs: number;
   confirmTimeoutMs: number;
   currency: string;
@@ -231,6 +235,7 @@ export function DemoScene({ kind, lang, relayer, settings: s }: Props) {
               t={t}
               issueTypes={[s.claimIssue, ...s.issueTypes.filter((x) => x !== s.claimIssue)]}
               maxChars={s.claimMaxChars}
+              voice={s.voice && pda ? { pda, lang, maxSecs: s.voiceMaxSecs } : null}
               busy={busy || !relayer}
               onSubmit={(issue, text) =>
                 void send(() => fileClaimIxs(program(), view!, relayerKey(), key.publicKey, evidenceHash(issue, text)))
@@ -284,6 +289,21 @@ export function DemoScene({ kind, lang, relayer, settings: s }: Props) {
           expires={formatDate(view.warranty.expiresAt, lang)}
           status={t((view.claim?.open ? view.claim.statusKey : view.payout ? view.payout.statusKey : view.warranty.statusKey) as MessageKey)}
           stamp={view.payout ? t("stamp.paid") : null}
+        />
+      ) : null}
+      {view && s.voice && pda ? (
+        <ListenButton
+          key={`${pda}-${view.payout ? "paid" : view.claim?.open ? "claim" : "open"}`}
+          pda={pda}
+          lang={lang}
+          labels={{
+            listen: t("voice.listen"),
+            listenLabel: t("voice.listenLabel"),
+            loading: t("voice.loading"),
+            stop: t("voice.stop"),
+            error: t("voice.error"),
+            note: t("voice.note"),
+          }}
         />
       ) : null}
     </section>

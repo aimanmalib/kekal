@@ -2,7 +2,7 @@ import type { MessageKey, Translate } from "@/lib/i18n";
 
 const QUESTIONS = ["lock", "arbiter", "database", "stablecoin", "heartbeat", "code"] as const;
 /** Same list and order as the Limits section of the README. */
-const LIMITS = ["devnet", "cashout", "arbiter", "admin", "keeper", "capital", "bearer"] as const;
+const LIMITS = ["devnet", "cashout", "arbiter", "admin", "keeper", "capital", "bearer", "voice"] as const;
 
 /** Why the project exists, with the source of the insurance comparison (config web.home.whySourceUrl). */
 export function HomeWhy({ t, sourceUrl }: { t: Translate; sourceUrl: string }) {

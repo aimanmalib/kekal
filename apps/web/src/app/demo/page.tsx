@@ -12,6 +12,7 @@ import { localeMetadata } from "@/lib/page-metadata";
 import { relayerAddress } from "@/lib/relay/runtime";
 import { requestLang } from "@/lib/request-lang";
 import { sampleCard } from "@/lib/shop/sample-card";
+import { voiceKey } from "@/lib/voice/elevenlabs";
 
 export const dynamic = "force-dynamic";
 
@@ -33,6 +34,8 @@ export default async function DemoPage() {
     claimIssue: d.claimIssue,
     issueTypes: w.issueTypes,
     claimMaxChars: w.claimMaxChars,
+    voice: voiceKey() !== null,
+    voiceMaxSecs: webConfig.voice.maxClaimSecs,
     confirmPollMs: w.confirmPollMs,
     confirmTimeoutMs: w.confirmTimeoutMs,
     currency: webConfig.currency,

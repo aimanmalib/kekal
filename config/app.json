@@ -127,7 +127,7 @@
       "languageCodes": { "en": "en", "ms": "ms" },
       "maxChars": 600,
       "dailyCap": 60,
-      "perWarrantyDaily": 5,
+      "perWarrantyDaily": 10,
       "cacheDir": "data/voice",
       "timeoutSecs": 20,
       "sttModel": "scribe_v1",

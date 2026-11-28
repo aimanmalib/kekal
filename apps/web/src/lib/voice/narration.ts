@@ -28,7 +28,8 @@ export function narration(v: WarrantyView, lang: Lang, t: Translate): string {
   const terms = readTerms(v.terms.json, lang, webConfig.locales.fallback);
   const product = terms.product ?? fill(t("warranty.numbered"), { id: v.warranty.id });
   const status = v.claim?.open ? v.claim.statusKey : v.payout ? v.payout.statusKey : v.warranty.statusKey;
-  const currency = webConfig.currency;
+  // Said as words ("test dollars"): read letter by letter, the token symbol is heard as noise.
+  const currency = t("voice.currency");
   const parts = [
     fill(t("voice.say.product"), { product }),
     fill(t("voice.say.status"), { status: t(status as MessageKey) }),

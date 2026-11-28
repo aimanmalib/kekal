@@ -58,7 +58,7 @@ describe("read-aloud text", () => {
     const en = narration(v, "en", translator("en"));
     const ms = narration(v, "ms", translator("ms"));
     expect(en.startsWith("Your warranty for")).toBe(true);
-    expect(en).toContain("25 kUSD");
+    expect(en).toContain("25 test dollars");
     expect(en).toContain("held on Solana until");
     expect(ms.startsWith("Waranti anda untuk")).toBe(true);
     expect(ms).toContain("disimpan di Solana sehingga");
@@ -72,7 +72,7 @@ describe("read-aloud text", () => {
     const paid = entry({ events: ["ReservePaid"], blockTime: T0 + 99, paid: { amount: "25000000", claimStatus: ClaimStatus.PaidOrphan } });
     const v = view({ warranty: warrantyAcc({ status: WarrantyStatus.PaidOut }), timeline: [paid, entry({ events: ["WarrantyIssued"] })] });
     const en = narration(v, "en", translator("en"));
-    expect(en).toContain("25 kUSD has been paid to this card.");
+    expect(en).toContain("Paid to this card: 25 test dollars.");
     expect(en).toContain(translator("en")("status.claim.paidOrphan"));
   });
 });
