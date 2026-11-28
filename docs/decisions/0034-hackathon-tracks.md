@@ -36,7 +36,9 @@ A partner track is added only when its integration runs on the live site, appear
 described in the README under Integrations with where it lives in the code.
 
 Update 29 Nov 2026: ElevenLabs ([ADR 0038](0038-voice-elevenlabs.md)) and Supabase ([ADR 0039](0039-supabase-store-live.md))
-now run on the live site and appear in `/api/health` `features`, so their tracks are entered under the rule above.
+now run on the live site and appear in `/api/health` `features`, so their tracks are entered under the rule above. The
+same day the Solana Mobile Wallet Adapter and the Android app ([ADR 0040](0040-solana-mobile.md)) did too
+(`solana-mobile`), so the Seeker track is entered as well.
 
 ## Consequences
 

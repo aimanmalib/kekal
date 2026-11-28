@@ -72,8 +72,13 @@ The parts around the program (web app, fee relayer, keeper) and the money flow a
 - **Integrations:** [Supabase](https://supabase.com) Postgres is the live store for the web app and the keeper
   ([ADR 0039](docs/decisions/0039-supabase-store-live.md)). [ElevenLabs](https://elevenlabs.io) reads each warranty card
   aloud and turns a spoken claim into text, in English and Malay, with a stock voice
-  ([ADR 0038](docs/decisions/0038-voice-elevenlabs.md)). [`/api/health`](https://kekal.sasateguh.com/api/health) lists
-  both under `features`.
+  ([ADR 0038](docs/decisions/0038-voice-elevenlabs.md)). On Android, the shop and arbiter boards connect a phone wallet
+  (Seeker Seed Vault, Phantom, Solflare) through the [Solana Mobile Wallet Adapter](https://docs.solanamobile.com), and
+  the site installs as an Android app ([ADR 0040](docs/decisions/0040-solana-mobile.md)).
+  [`/api/health`](https://kekal.sasateguh.com/api/health) lists all three under `features`.
+- **Android app:** the live site as a Trusted Web Activity ([`apps/android`](apps/android)), package
+  `com.sasateguh.kekal`, tied to the site by Digital Asset Links; a signed release APK is attached to the GitHub release.
+  Not yet in the Solana dApp Store, and not yet tried with a wallet app on a real phone.
 
 ## Try it
 
@@ -230,6 +235,7 @@ Kick Off was on 27 Nov 2026 at 15:00 UTC. The tag
 | 29 Nov | Demo video narrated by an AI clone of my voice with a music bed, a recording of the demo under the README title, contributing guide, security policy and changelog, release `v0.1.0` | `c394ce5` to `0eccdf5` |
 | 29 Nov | Voice with ElevenLabs: **Listen** reads the warranty card aloud in English or Malay, and **Say the fault** turns a spoken claim into text the buyer checks and edits before filing it. A stock voice; each text is generated once and cached; daily limits. No program change | `fd1e3a5` |
 | 29 Nov | The live site and keeper moved to the Supabase Postgres store: the adapter from 25 Nov switched on, rows copied from SQLite with matching counts, the live demo run again to the payout | configuration only |
+| 29 Nov | Solana Mobile: the Mobile Wallet Adapter entry in the shop and arbiter wallet picker on Android (EN + BM texts), a web manifest and icons, `/.well-known/assetlinks.json`, and the site as an Android app (Trusted Web Activity, signed APK and AAB) | `38befd4` to `e3e9ab6` |
 
 ## Related work
 

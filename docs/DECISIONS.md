@@ -43,5 +43,6 @@ Index of the architecture decision records (ADRs) for Kekal; each record explain
 | [0036](decisions/0036-narration-builder-voice-clone.md) | Demo narration read by an AI clone of the builder's own voice, cut retimed to it, music bed | accepted |
 | [0038](decisions/0038-voice-elevenlabs.md) | Voice with ElevenLabs: the card read aloud and a spoken claim, stock voice, cached, daily limits | accepted |
 | [0039](decisions/0039-supabase-store-live.md) | The live site and keeper run on the Supabase Postgres store | accepted |
+| [0040](decisions/0040-solana-mobile.md) | Solana Mobile: Mobile Wallet Adapter on the shop and arbiter boards (Android only) and the site as an Android app (TWA, Digital Asset Links); not yet in the dApp Store | accepted |
 
 New decisions: add an ADR as `decisions/NNNN-short-title.md` and a line here.

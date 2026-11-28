@@ -10,6 +10,9 @@ All notable changes to this project are listed here. The format follows
 - Voice with ElevenLabs: the warranty card read aloud in English or Malay, and a spoken claim turned into text the buyer
   checks before filing (ADR 0038).
 
+- Solana Mobile: the Mobile Wallet Adapter on the shop and arbiter boards in Android browsers, and the site as an
+  Android app (Trusted Web Activity) (ADR 0040).
+
 ### Changed
 
 - The live site and keeper run on the Supabase Postgres store (ADR 0039).
