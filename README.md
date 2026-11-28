@@ -3,7 +3,7 @@
 <h1 align="center">Kekal</h1>
 
 <p align="center"><a href="https://github.com/aimanmalib/kekal/actions/workflows/ci.yml"><img src="https://github.com/aimanmalib/kekal/actions/workflows/ci.yml/badge.svg?branch=main" alt="CI"></a> <img src="https://img.shields.io/badge/Solana-Anchor%201.2.2-12261F?style=flat-square" alt="Solana, Anchor 1.2.2"> <img src="https://img.shields.io/badge/program%20tests-72%20passing-E8A23A?style=flat-square" alt="72 program tests passing"> <img src="https://img.shields.io/badge/license-MIT-F4F1EA?style=flat-square" alt="MIT license"><br>
-<a href="https://kekal.sasateguh.com/demo">Live demo</a> · <a href="#status">Status</a> · <a href="#run-it-yourself">Run it</a> · <a href="#limits">Limits</a> · <a href="#bahasa-melayu">Bahasa Melayu</a></p>
+<a href="https://kekal.sasateguh.com/demo">Live demo</a> · <a href="https://youtu.be/e6nSit_1D44">Demo video</a> · <a href="#status">Status</a> · <a href="#run-it-yourself">Run it</a> · <a href="#limits">Limits</a> · <a href="#bahasa-melayu">Bahasa Melayu</a></p>
 
 **The warranty that outlives the shop.** For each sale a shop locks a small reserve in a Solana program. If the shop goes
 silent, the buyer is paid.
@@ -62,9 +62,9 @@ The parts around the program (web app, fee relayer, keeper) and the money flow a
   on the live site in WebKit (iPhone 13) and Chromium ([measurements](docs/MEASURED.md)). A keeper process heartbeats the
   demo shop and sends the steps anyone may send. [`/contoh`](https://kekal.sasateguh.com/contoh) shows all five paths
   from a devnet run, each step linked to its transaction.
-- **Video:** a 100-second demo with narration by a stock synthetic voice: the home page and the public shop page filmed on
-  the live site, the demo paths, the devnet explorer and a replay of the program tests
-  ([measurements](docs/MEASURED.md#demo-video-28-nov-2026)). The public video link is added here once it is published.
+- **Video:** [a 93-second demo](https://youtu.be/e6nSit_1D44) narrated by an AI clone of my own voice (labelled in the video): the home
+  page and the public shop page filmed on the live site, the demo paths, the devnet explorer and a replay of the program
+  tests. Music: Sascha Ende, ende.app (CC BY 4.0) ([measurements](docs/MEASURED.md#demo-video-29-nov-2026)).
 - **Built during the hackathon:** a public page for each shop, [`/kedai/<owner>`](https://kekal.sasateguh.com/kedai/HL5rXKX63SEPURLxuWhjvwZFjuiEamqFsdRciqGaMhm8)
   (see the table under [Built during the hackathon](#built-during-the-hackathon)).
 - **Integrations:** none. The site runs on its own SQLite store; a Postgres store is written and tested
@@ -260,7 +260,8 @@ The full list, with the threat model behind it, is in [`docs/SECURITY.md`](docs/
 I write software for small businesses in Malaysia. Rust and Solana are new to me. The design, code, tests and this README
 were produced with AI coding agents (Claude Code) that I run on my own server, and checked by separate AI review sessions.
 I am responsible for this project. [AI_USAGE.md](AI_USAGE.md) lists the tools, what the AI produced, what I did,
-how the work was checked and the limits of that review.
+how the work was checked and the limits of that review. The demo video is narrated by an AI clone of my own voice
+(ElevenLabs), made from my recordings; its music is by Sascha Ende, ende.app (CC BY 4.0).
 
 ## License
 

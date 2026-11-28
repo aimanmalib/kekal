@@ -76,3 +76,4 @@ One line per step, newest last. Dates are UTC.
 - 2026-11-28: Submission text final: the description names the feature built during the hackathon (the public shop page) instead of pointing to the README; the headline figures (72 program tests, 20 instructions, 68.7 s demo to paid, 8 simultaneous readers, warranty page script size) are taken from MEASURED.md.
 - 2026-11-28: Final submission pack: README status names the 100-second demo video, the video cut test count is 22, the build-during table lists the fourth video cut; measurements page records the video length and loudness.
 - 2026-11-28: Demo page first screen shows the printed warranty card beside the heading (EN + BM caption: its code opens the demo page on a phone); web only, program unchanged.
+- 2026-11-29: Demo video narrated by an AI clone of the builder's voice (ADR 0036): cut retimed to the new lines (93.3 s), music bed by Sascha Ende (CC BY 4.0), published unlisted and linked from the README.

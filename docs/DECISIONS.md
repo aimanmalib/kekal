@@ -40,5 +40,6 @@ Index of the architecture decision records (ADRs) for Kekal; each record explain
 | [0033](decisions/0033-shared-warranty-reads.md) | Shared warranty reads (single-flight, 2 s reuse, two RPC calls per repeat read), 503 + Retry-After on rate limits, `/demo` keeps checking after a failed read | accepted |
 | [0034](decisions/0034-hackathon-tracks.md) | Hackathon tracks: Best App Overall and Best DeFi only; partner tracks only when their integration runs on the live site | accepted |
 | [0035](decisions/0035-video-cut-v3b.md) | Fourth video cut: a scene of the public shop page built during the hackathon, the home page re-filmed, a louder mix | accepted |
+| [0036](decisions/0036-narration-builder-voice-clone.md) | Demo narration read by an AI clone of the builder's own voice, cut retimed to it, music bed | accepted |
 
 New decisions: add an ADR as `decisions/NNNN-short-title.md` and a line here.

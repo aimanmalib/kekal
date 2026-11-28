@@ -230,7 +230,21 @@ The fourth cut of the demo video ([ADR 0035](decisions/0035-video-cut-v3b.md)) r
 | Mean and peak level | `ffmpeg -af volumedetect` | -18.1 dB mean, -2.0 dB max |
 | Video cut tests | `pytest scripts/video/test_cut.py` | 22 passed, 0.05 s |
 
-The narration is a stock synthetic voice. The video has not been published yet.
+The narration of this cut was a stock synthetic voice; the published video is the 29 Nov cut below.
+
+## Demo video (29 Nov 2026)
+
+The same cut read by an AI clone of the builder's voice, retimed to its lines, with a music bed
+([ADR 0036](decisions/0036-narration-builder-voice-clone.md)). Published unlisted: https://youtu.be/e6nSit_1D44. Measured on the finished file:
+
+| Check | Command | Result |
+|---|---|---|
+| Length | `ffprobe -show_entries format=duration` | 93.3 s (audio stream 93.3 s) |
+| Loudness | `ffmpeg -af ebur128=peak=true` | -16.7 LUFS integrated, true peak -1.9 dBFS |
+| Music under the voice | music stem alone vs narration alone, `ebur128` | music stem -37.4 LUFS against narration -17.5 LUFS (19.9 dB lower, ducked under speech); -29 to -30 dB mean in the gaps between lines, about 12 dB under the voice |
+| Longest stretch without narration | `cut.silences` on the cut file | 2.82 s; 19% of the video, with the music bed under it |
+| Each narration line heard back | ElevenLabs Scribe transcript vs script | 12 of 12 match (one line generated again) |
+| Video cut tests | `pytest scripts/video/test_cut.py` | 22 passed, 0.06 s |
 
 ## Public shop page (27 Nov 2026, UTC)
 
