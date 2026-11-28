@@ -19,15 +19,21 @@ use solana_signer::Signer;
 use solana_transaction::versioned::VersionedTransaction;
 
 mod claims;
+mod model;
 mod rules;
 mod settle;
+mod walk;
 mod world;
 #[allow(unused_imports)]
 pub use claims::*;
 #[allow(unused_imports)]
+pub use model::*;
+#[allow(unused_imports)]
 pub use rules::*;
 #[allow(unused_imports)]
 pub use settle::*;
+#[allow(unused_imports)]
+pub use walk::*;
 #[allow(unused_imports)]
 pub use world::*;
 
