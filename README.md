@@ -77,7 +77,8 @@ The parts around the program (web app, fee relayer, keeper) and the money flow a
 
 ## Try it
 
-The quickest look is the [live demo](https://kekal.sasateguh.com/demo). To run the paths yourself, use the lifecycle script. It starts a throwaway local validator with the built program, creates a
+The quickest look is the [live demo](https://kekal.sasateguh.com/demo). In the demo, **Say the fault** lets you file the claim by
+voice and **Listen** under the card reads it aloud, in English or Malay (`?lang=ms`). To run the paths yourself, use the lifecycle script. It starts a throwaway local validator with the built program, creates a
 config, a demo stablecoin, a shop and five warranties, then walks each warranty down one path and checks the final state on
 chain:
 
