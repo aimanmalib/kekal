@@ -362,6 +362,7 @@
   "gallery.paid": "The shop stayed silent on the claim, so the buyer was paid.",
   "gallery.card": "Every card is backed by money the shop cannot take back until the warranty ends.",
   "gallery.examples": "Every ending already ran on Solana devnet, and each step links to its public record.",
+  "gallery.voice": "Say the fault in Malay or English, then check the words before sending.",
   "shopPage.metaTitle": "Shop record",
   "shopPage.title": "What this shop has locked for its buyers",
   "shopPage.lede": "Check a shop before you pay. Every figure here comes from the public record; tap one to see it there.",
