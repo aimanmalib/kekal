@@ -117,6 +117,26 @@
   },
   "web": {
     "_doc": "Web app values. /api/rpc forwards only allowedMethods (never sendTransaction: signed transactions go through the relayer); programScopedMethods must name the Kekal program. DATA_BACKEND picks the store; KEKAL_SQLITE_PATH and KEKAL_MIGRATIONS_DIR override the paths below.",
+    "voice": {
+      "_doc": "ElevenLabs voice (ADR 0038). Off unless the variable keyEnv names is set on the server. The warranty page reads the card aloud: the text comes from locales (voice.say.*) and the live warranty, each distinct text is generated once and kept in cacheDir; dailyCap counts generations across the site and perWarrantyDaily per card (cached plays are free). transcribe: a spoken claim (at most maxClaimSecs and maxClaimBytes) is turned into text the holder checks and edits before sending; transcribeDailyCap and transcribePerWarrantyDaily limit it the same way. A stock voice from the provider's premade list, never a cloned voice.",
+      "apiBase": "https://api.elevenlabs.io",
+      "keyEnv": "ELEVENLABS_API_KEY",
+      "voiceId": "EXAVITQu4vr4xnSDxMaL",
+      "ttsModel": "eleven_multilingual_v2",
+      "outputFormat": "mp3_44100_64",
+      "languageCodes": { "en": "en", "ms": "ms" },
+      "maxChars": 600,
+      "dailyCap": 60,
+      "perWarrantyDaily": 5,
+      "cacheDir": "data/voice",
+      "timeoutSecs": 20,
+      "sttModel": "scribe_v1",
+      "sttLanguageCodes": { "en": "eng", "ms": "msa" },
+      "maxClaimSecs": 60,
+      "maxClaimBytes": 1500000,
+      "transcribeDailyCap": 60,
+      "transcribePerWarrantyDaily": 5
+    },
     "locales": {
       "_doc": "A valid ?<queryParam>=<lang> on any page wins for that request and is saved in the cookie; otherwise the cookie, then Accept-Language, then fallback.",
       "supported": ["en", "ms"], "fallback": "en", "cookie": "kekal_lang", "cookieMaxAgeDays": 365, "queryParam": "lang",

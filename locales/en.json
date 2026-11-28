@@ -399,5 +399,22 @@
   "shopPage.missing.network.body": "The shop's reserve is not affected; it stays locked whether or not this page loads. Try again in a minute.",
   "shopPage.boardLink": "Your public shop page",
   "shopPage.boardLinkNote": "Share it, or print its code on your quotes.",
-  "warranty.shopLink": "See this shop's record"
+  "warranty.shopLink": "See this shop's record",
+  "voice.listen": "Listen",
+  "voice.listenLabel": "Listen to this warranty read aloud",
+  "voice.loading": "Preparing the audio…",
+  "voice.stop": "Stop",
+  "voice.error": "The audio is not available right now. Try again in a minute.",
+  "voice.note": "Read aloud by an AI voice (ElevenLabs).",
+  "voice.say.product": "Your warranty for {product}.",
+  "voice.say.status": "{status}.",
+  "voice.say.reserve": "The shop has set aside {reserve} {currency} for you, held on Solana until {expires}.",
+  "voice.say.paid": "{amount} {currency} has been paid to this card.",
+  "voice.record": "Say the fault",
+  "voice.recordLabel": "Or say it: record the fault in your own words, then check and edit the text before you send it.",
+  "voice.recording": "Recording… tap to stop",
+  "voice.transcribing": "Turning your words into text…",
+  "voice.transcribed": "Check the text, then send the claim.",
+  "voice.micDenied": "The microphone is blocked. Type the fault instead.",
+  "voice.recordError": "The recording could not be turned into text. Type the fault instead."
 }

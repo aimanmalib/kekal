@@ -292,3 +292,26 @@ a {
 .warranty .stamp {
   animation: stamp-land 360ms ease-out both;
 }
+
+/* Voice (ADR 0038): the card read aloud and the spoken claim. One row: the button, then a short note under it. */
+.voice-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-1) var(--space-2);
+  margin: var(--space-2) 0;
+}
+.voice-row .note,
+.voice-row .warn {
+  margin: 0;
+  flex: 1 1 14rem;
+}
+.voice-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: var(--tap);
+}
+.voice-button svg {
+  flex: none;
+}

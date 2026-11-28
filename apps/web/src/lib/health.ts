@@ -1,5 +1,6 @@
 import type { RuntimeCluster } from "./config";
 import { NO_FUNDS, type Funds } from "./relay/funded";
+import { voiceKey } from "./voice/elevenlabs";
 
 export interface Health {
   ok: boolean;
@@ -22,8 +23,8 @@ export interface Health {
 export const KEEPER_LAST_RUN_KEY = "keeper_last_run";
 
 /** Optional integrations live in this process. Only those whose code runs here are listed. */
-export function liveFeatures(dataBackend: string): string[] {
-  return dataBackend === "supabase" ? ["supabase"] : [];
+export function liveFeatures(dataBackend: string, voice: boolean = voiceKey() !== null): string[] {
+  return [...(dataBackend === "supabase" ? ["supabase"] : []), ...(voice ? ["elevenlabs"] : [])];
 }
 
 export async function buildHealth(

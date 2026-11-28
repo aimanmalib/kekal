@@ -43,7 +43,7 @@ http:
         frameDeny: true
         contentSecurityPolicy: "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self' @CONNECT_SRC@; frame-ancestors 'none'; base-uri 'self'; form-action 'self'; object-src 'none'"
         customResponseHeaders:
-          Permissions-Policy: "camera=(), microphone=(), geolocation=()"
+          Permissions-Policy: "camera=(), microphone=(self), geolocation=()"
     kekal-nocache:
       headers:
         customResponseHeaders:

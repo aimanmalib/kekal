@@ -399,5 +399,22 @@
   "shopPage.missing.network.body": "Rizab kedai tidak terjejas; ia kekal terkunci sama ada halaman ini dimuat atau tidak. Cuba lagi seminit lagi.",
   "shopPage.boardLink": "Halaman awam kedai anda",
   "shopPage.boardLinkNote": "Kongsikan, atau cetak kodnya pada sebut harga anda.",
-  "warranty.shopLink": "Lihat rekod kedai ini"
+  "warranty.shopLink": "Lihat rekod kedai ini",
+  "voice.listen": "Dengar",
+  "voice.listenLabel": "Dengar waranti ini dibacakan",
+  "voice.loading": "Menyediakan audio…",
+  "voice.stop": "Berhenti",
+  "voice.error": "Audio tidak tersedia sekarang. Cuba lagi sebentar lagi.",
+  "voice.note": "Dibacakan oleh suara AI (ElevenLabs).",
+  "voice.say.product": "Waranti anda untuk {product}.",
+  "voice.say.status": "{status}.",
+  "voice.say.reserve": "Kedai telah mengasingkan {reserve} {currency} untuk anda, disimpan di Solana sehingga {expires}.",
+  "voice.say.paid": "{amount} {currency} telah dibayar kepada kad ini.",
+  "voice.record": "Sebut kerosakan",
+  "voice.recordLabel": "Atau sebut sahaja: rakam kerosakan dengan kata-kata anda, kemudian semak dan ubah teks sebelum menghantar.",
+  "voice.recording": "Merakam… ketik untuk berhenti",
+  "voice.transcribing": "Menukar suara anda kepada teks…",
+  "voice.transcribed": "Semak teks, kemudian hantar tuntutan.",
+  "voice.micDenied": "Mikrofon disekat. Taip kerosakan sahaja.",
+  "voice.recordError": "Rakaman tidak dapat ditukar kepada teks. Taip kerosakan sahaja."
 }

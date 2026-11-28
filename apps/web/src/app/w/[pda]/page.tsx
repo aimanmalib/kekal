@@ -7,6 +7,7 @@ import { translator } from "@/lib/i18n";
 import { localeMetadata } from "@/lib/page-metadata";
 import { relayerAddress } from "@/lib/relay/runtime";
 import { requestLang } from "@/lib/request-lang";
+import { voiceKey } from "@/lib/voice/elevenlabs";
 import { readWarranty } from "@/lib/warranty/read";
 import { termsStore } from "@/lib/warranty/terms-store";
 
@@ -41,6 +42,8 @@ export default async function WarrantyPage({ params }: { params: Promise<{ pda: 
     confirmPollMs: w.confirmPollMs,
     confirmTimeoutMs: w.confirmTimeoutMs,
     claimMaxChars: w.claimMaxChars,
+    voice: voiceKey() !== null,
+    voiceMaxSecs: webConfig.voice.maxClaimSecs,
     countdownMaxSecs: w.countdownMaxSecs,
     issueTypes: w.issueTypes,
     explorerTx: cluster.explorerTx,
@@ -48,7 +51,7 @@ export default async function WarrantyPage({ params }: { params: Promise<{ pda: 
   };
   return (
     <SiteFrame lang={lang} t={t}>
-      <WarrantyDetails view={r.view} lang={lang} t={t} now={Math.floor(Date.now() / 1000) + r.view.clockSkew}>
+      <WarrantyDetails view={r.view} lang={lang} t={t} now={Math.floor(Date.now() / 1000) + r.view.clockSkew} voice={settings.voice}>
         <HolderPanel view={r.view} lang={lang} relayer={relayerAddress()} settings={settings} />
       </WarrantyDetails>
     </SiteFrame>

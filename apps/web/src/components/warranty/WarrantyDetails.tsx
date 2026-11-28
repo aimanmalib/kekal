@@ -5,6 +5,7 @@ import { estimateLocal, formatDate, formatDateTime, formatUnits, relativeTime } 
 import { readTerms } from "@/lib/warranty/terms";
 import type { WarrantyView } from "@/lib/warranty/view";
 import { WarrantyCard } from "../WarrantyCard";
+import { ListenButton } from "./ListenButton";
 
 const EVENT_LABELS: Record<string, MessageKey> = {
   WarrantyIssued: "event.WarrantyIssued",
@@ -40,9 +41,11 @@ interface Props {
   now: number;
   /** The holder panel (client) slots in under the summary. */
   children?: ReactNode;
+  /** Voice is on in this deployment: offer the card read aloud (ADR 0038). */
+  voice?: boolean;
 }
 
-export function WarrantyDetails({ view: v, lang, t, now, children }: Props) {
+export function WarrantyDetails({ view: v, lang, t, now, children, voice = false }: Props) {
   const terms = readTerms(v.terms.json, lang, webConfig.locales.fallback);
   const reserve = formatUnits(v.warranty.reserve, v.decimals);
   const status = v.claim?.open ? v.claim.statusKey : v.payout ? v.payout.statusKey : v.warranty.statusKey;
@@ -66,6 +69,20 @@ export function WarrantyDetails({ view: v, lang, t, now, children }: Props) {
         ) : null}
         {v.next ? (
           <p className="next">{fill(t(`next.${v.next.action}` as MessageKey), { time: formatDateTime(v.next.dueAt - v.clockSkew, lang) })}</p>
+        ) : null}
+        {voice ? (
+          <ListenButton
+            pda={v.pda}
+            lang={lang}
+            labels={{
+              listen: t("voice.listen"),
+              listenLabel: t("voice.listenLabel"),
+              loading: t("voice.loading"),
+              stop: t("voice.stop"),
+              error: t("voice.error"),
+              note: t("voice.note"),
+            }}
+          />
         ) : null}
         {children}
       </section>

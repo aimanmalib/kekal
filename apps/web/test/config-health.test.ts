@@ -54,8 +54,8 @@ describe("buildHealth", () => {
     expect(await buildHealth(cluster, new Error("x"), async () => funds)).toMatchObject({ ok: false, ...funds });
   });
   it("lists supabase as a live feature only on the Postgres backend", async () => {
-    expect(liveFeatures("sqlite")).toEqual([]);
-    expect(liveFeatures("supabase")).toEqual(["supabase"]);
+    expect(liveFeatures("sqlite", false)).toEqual([]);
+    expect(liveFeatures("supabase", false)).toEqual(["supabase"]);
     expect((await buildHealth(cluster, store(null))).features).toEqual([]);
   });
   it("health limits are sane", () => {

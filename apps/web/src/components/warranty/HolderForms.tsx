@@ -2,8 +2,9 @@
 
 import { useState, type FormEvent } from "react";
 import { PublicKey } from "@solana/web3.js";
-import { fill, type MessageKey, type Translate } from "@/lib/i18n";
+import { fill, type Lang, type MessageKey, type Translate } from "@/lib/i18n";
 import { parseUnits } from "@/lib/warranty/format";
+import { SpeakClaim } from "./SpeakClaim";
 
 interface ClaimProps {
   t: Translate;
@@ -11,10 +12,12 @@ interface ClaimProps {
   maxChars: number;
   busy: boolean;
   onSubmit: (issueType: string, description: string) => void;
+  /** Set when voice is on in this deployment: the holder may say the fault instead of typing it (ADR 0038). */
+  voice?: { pda: string; lang: Lang; maxSecs: number } | null;
 }
 
 /** Claim form: a category and a short description. Only a fingerprint of the text is recorded. */
-export function ClaimForm({ t, issueTypes, maxChars, busy, onSubmit }: ClaimProps) {
+export function ClaimForm({ t, issueTypes, maxChars, busy, onSubmit, voice }: ClaimProps) {
   const [issue, setIssue] = useState(issueTypes[0] ?? "other");
   const [text, setText] = useState("");
   const submit = (e: FormEvent) => {
@@ -34,6 +37,16 @@ export function ClaimForm({ t, issueTypes, maxChars, busy, onSubmit }: ClaimProp
           ))}
         </select>
       </label>
+      {voice ? (
+        <SpeakClaim
+          t={t}
+          pda={voice.pda}
+          lang={voice.lang}
+          maxSecs={voice.maxSecs}
+          disabled={busy}
+          onText={(heard) => setText((prev) => (prev.trim() ? `${prev.trim()} ${heard}` : heard).slice(0, maxChars))}
+        />
+      ) : null}
       <label>
         <span>{t("claim.description")}</span>
         <textarea value={text} maxLength={maxChars} rows={4} required onChange={(e) => setText(e.target.value)} />

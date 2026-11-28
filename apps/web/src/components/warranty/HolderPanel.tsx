@@ -19,6 +19,9 @@ export interface PanelSettings {
   confirmPollMs: number;
   confirmTimeoutMs: number;
   claimMaxChars: number;
+  /** Voice is on in this deployment (web.voice key set); maxClaimSecs caps a spoken claim. */
+  voice: boolean;
+  voiceMaxSecs: number;
   countdownMaxSecs: number;
   issueTypes: string[];
   explorerTx: string;
@@ -216,6 +219,7 @@ export function HolderPanel({ view: v, lang, relayer, settings: s }: Props) {
           t={t}
           issueTypes={s.issueTypes}
           maxChars={s.claimMaxChars}
+          voice={s.voice ? { pda: v.pda, lang, maxSecs: s.voiceMaxSecs } : null}
           busy={busy || !relayer}
           onSubmit={(issue, text) => void run((c) => c.fileClaimIxs(program(c), v, relayerKey(), holderKey.publicKey, c.evidenceHash(issue, text)), [holderKey])}
         />
