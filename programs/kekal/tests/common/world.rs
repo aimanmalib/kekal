@@ -30,7 +30,8 @@ pub struct Acc {
     pub data: Vec<u8>,
 }
 
-/// Every account in the test world except sysvars (the clock and recent blockhashes move every step).
+/// Every account in the test world except sysvars (the clock and recent blockhashes move every
+/// step).
 #[derive(Default)]
 pub struct World(pub BTreeMap<Pubkey, Acc>);
 

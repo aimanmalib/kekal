@@ -196,8 +196,8 @@ impl Tally {
 }
 
 /// Runs `walk(seed, &mut step)` for every seed of `cfg` (in order, until `cfg.secs` have passed)
-/// on `cfg.threads` threads and adds up the tallies. `walk` keeps `step` at the step it is on; a violation prints the seed and step to
-/// replay, then fails the test.
+/// on `cfg.threads` threads and adds up the tallies. `walk` keeps `step` at the step it is on; a
+/// violation prints the seed and step to replay, then fails the test.
 pub fn run_seeds(cfg: &FuzzConfig, walk: impl Fn(u64, &mut usize) -> Tally + Sync) -> Tally {
     let total = Mutex::new(Tally::default());
     let (next, failed) = (AtomicUsize::new(0), AtomicBool::new(false));
