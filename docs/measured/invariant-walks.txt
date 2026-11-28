@@ -1,0 +1,36 @@
+Invariant random walks (ADR 0037): output of the test as printed, commit 219104c, debug build (test profile),
+shared Linux x86-64 host, 28 Nov 2026 (UTC).
+
+== Long run, 23:37:41 to 23:55:49 UTC
+KEKAL_FUZZ_SEEDS=5000 KEKAL_FUZZ_STEPS=300 KEKAL_FUZZ_THREADS=2 KEKAL_FUZZ_SECS=1080 nice -n 10 cargo test -p kekal --test test_invariants invariants_hold -- --nocapture
+(run under /usr/bin/time -f "TIME %e s wall, %U s user, %S s sys, %P cpu")
+
+walks: 347 seeds x 300 steps = 104100 steps on 2 thread(s) in 1087.0 s
+honest: 29860 ok, 30751 refused by the program; paid 1736, released 937, dormant 682, tokens sent to vaults 3811
+adversarial: 15555 refused with nothing changed (7005 wrong signer, 6824 wrong account, 1726 amount above the free balance); honest twin would have passed for 13792; instructions attacked that way: 17
+status edges taken (never taken in brackets): warranty 6/6 [], claim 15/15 [], shop 1/1 []
+warranty edges: new -> Active 3792, Active -> Claimed 3020, Claimed -> Active 920, Claimed -> Paid out 1621, Active -> Paid out 115, Active -> Released 937
+claim edges: new -> Pending 3020, Pending -> Accepted 637, Pending -> Rejected 633, Pending -> Paid timeout 1323, Accepted -> Resolved 492, Accepted -> Disputed 114, Rejected -> Disputed 308, Rejected -> Closed 283, Disputed -> Paid arbiter 138, Disputed -> Dismissed 145, Disputed -> Paid stale 100, Pending -> Paid orphan 50, Accepted -> Paid orphan 2, Rejected -> Paid orphan 3, Disputed -> Paid orphan 5
+test invariants_hold_over_seeded_random_walks ... ok
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 1 filtered out; finished in 1087.05s
+TIME 1087.52 s wall, 2068.43 s user, 2.90 s sys, 190% cpu
+
+== Default size, the same test binary (what `cargo test -p kekal` runs)
+nice -n 10 target/debug/deps/test_invariants-<hash> --nocapture
+
+walks: 4 seeds x 200 steps = 800 steps on 1 thread(s) in 20.1 s
+honest: 243 ok, 269 refused by the program; paid 11, released 6, dormant 6, tokens sent to vaults 33
+adversarial: 132 refused with nothing changed (55 wrong signer, 64 wrong account, 13 amount above the free balance); honest twin would have passed for 119; instructions attacked that way: 13
+status edges taken (never taken in brackets): warranty 6/6 [], claim 10/15 ["Disputed -> Paid stale", "Pending -> Paid orphan", "Accepted -> Paid orphan", "Rejected -> Paid orphan", "Disputed -> Paid orphan"], shop 1/1 []
+warranty edges: new -> Active 34, Active -> Claimed 28, Claimed -> Active 8, Claimed -> Paid out 10, Active -> Paid out 1, Active -> Released 6
+claim edges: new -> Pending 28, Pending -> Accepted 10, Pending -> Rejected 4, Pending -> Paid timeout 7, Accepted -> Resolved 4, Accepted -> Disputed 3, Rejected -> Disputed 2, Rejected -> Closed 2, Disputed -> Paid arbiter 3, Disputed -> Dismissed 2, Disputed -> Paid stale 0, Pending -> Paid orphan 0, Accepted -> Paid orphan 0, Rejected -> Paid orphan 0, Disputed -> Paid orphan 0
+test planted_faults_are_caught ... ok
+test invariants_hold_over_seeded_random_walks ... ok
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 20.10s
+
+== First long run, commit a1b7999, 23:31:13 to 23:34:07 UTC (same command without the test name filter)
+thread '<unnamed>' panicked at programs/kekal/tests/test_invariants.rs:483:9:
+I4: resolve_dispute with payout to the stranger (wrong account) went through
+invariant violated at seed 6008899021653247657, step 85 (counting from 0). Replay: KEKAL_FUZZ_SEED=6008899021653247657 KEKAL_FUZZ_STEPS=86 cargo test -p kekal --test test_invariants -- --nocapture
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 173.33s
+TIME 173.80 s wall, 278.77 s user, 1.19 s sys, 161% cpu

@@ -274,3 +274,40 @@ whose read after "Send the claim" failed showed the claim form again.
 | Two demo runs at the same time, 18:57:34 to 18:58:52 | path B stopped after "Send the claim" | path B (WebKit, iPhone 13, English): paid, first click to paid 68.7 s; path C (Chromium, Malay): paid, 71.6 s |
 
 After both runs `/api/health` answered `ok: true`, `relayerFunded: true`, runs left 455 (demo seller) and 755 (relayer).
+
+## Invariant random walks (28 Nov 2026, commit `219104c`, UTC)
+
+The seeded random walks of `programs/kekal/tests/test_invariants.rs` check invariants I1 to I9 after every step and send
+adversarial transactions that must fail and change nothing ([ADR 0037](decisions/0037-invariant-random-walks.md)). CI runs
+them at the default size. The long run used the same debug build on the shared Linux x86-64 host, two threads at
+`nice 10`, with no new walk started after 1,080 s; its seeds are the four defaults, then seeds drawn from a fixed
+generator, and any walk replays alone with `KEKAL_FUZZ_SEED=<seed> KEKAL_FUZZ_STEPS=<steps>`. Raw output:
+[`measured/invariant-walks.txt`](measured/invariant-walks.txt).
+
+Long run, 23:37:41 to 23:55:49 UTC:
+
+`KEKAL_FUZZ_SEEDS=5000 KEKAL_FUZZ_STEPS=300 KEKAL_FUZZ_THREADS=2 KEKAL_FUZZ_SECS=1080 nice -n 10 cargo test -p kekal --test test_invariants invariants_hold -- --nocapture`
+
+| Item | Default size (in `cargo test -p kekal`) | Long run |
+|---|---|---|
+| Walks x steps | 4 x 200 = 800 steps | 347 x 300 = 104,100 steps |
+| Honest transactions accepted / refused by the program | 243 / 269 | 29,860 / 30,751 |
+| Reserves paid out / released / shops declared dormant | 11 / 6 / 6 | 1,736 / 937 / 682 |
+| Tokens sent straight to a vault (never in the books) | 33 | 3,811 |
+| Adversarial transactions, all refused with no account changed but the fee payer's lamports | 132 (55 wrong signer, 64 wrong account, 13 above the free balance) | 15,555 (7,005 wrong signer, 6,824 wrong account, 1,726 above the free balance) |
+| Of those, with an honest twin that would have passed at that moment | 119 | 13,792 |
+| Instructions attacked that way | 13 | 17 |
+| Status edges taken (warranty, claim, shop) | 6/6, 10/15, 1/1 | 6/6, 15/15, 1/1 |
+| Invariant violations | 0 | 0 |
+| Time | 20.1 s | 1,087.5 s wall, 2,068 s CPU |
+
+The rarest edges in the long run were the orphan payouts of a claim the shop had already answered: Accepted -> Paid
+orphan 2, Rejected -> Paid orphan 3, Disputed -> Paid orphan 5. `cargo test -p kekal` at this commit: 73 passed (the 72
+of 25 Nov plus `planted_faults_are_caught`, which plants eight faults the checks must catch). The walks before ADR 0037
+took 18.3 s at the default size, measured on the same host an hour earlier under a different load.
+
+The first long run, at commit `a1b7999`, stopped after 173 s at seed 6008899021653247657, step 85: the arbiter's
+`resolve_dispute` dismissing a dispute went through with the payout holder swapped for a stranger. Nothing was paid; that
+path does not read the payout accounts and only creates the token account they name, with the payer's rent. The walk
+expected too much, not the program: commit `219104c` stops swapping payout accounts on that path, and the same seed passes
+(recorded in [SECURITY.md](SECURITY.md)).
