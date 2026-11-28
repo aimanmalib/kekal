@@ -19,11 +19,17 @@ use solana_signer::Signer;
 use solana_transaction::versioned::VersionedTransaction;
 
 mod claims;
+mod rules;
 mod settle;
+mod world;
 #[allow(unused_imports)]
 pub use claims::*;
 #[allow(unused_imports)]
+pub use rules::*;
+#[allow(unused_imports)]
 pub use settle::*;
+#[allow(unused_imports)]
+pub use world::*;
 
 pub const T0: i64 = 1_800_000_000;
 pub const DECIMALS: u8 = 6;
@@ -215,11 +221,16 @@ impl Env {
 
     /// Shop with fixture windows plus `deposit` tokens in its free balance; returns (owner, owner token account).
     pub fn shop_with(&mut self, deposit: u64) -> (Keypair, Pubkey) {
+        self.shop_with_windows(deposit, windows())
+    }
+
+    /// `shop_with` for the given windows.
+    pub fn shop_with_windows(&mut self, deposit: u64, w: ShopWindows) -> (Keypair, Pubkey) {
         let owner = self.funded();
         let mint = self.mint;
         let ata = self.put_token(&mint, &owner.pubkey(), 1_000_000_000);
         self.send(
-            &[self.ix_create_shop(&owner.pubkey(), &mint, windows(), None)],
+            &[self.ix_create_shop(&owner.pubkey(), &mint, w, None)],
             &[&owner],
         )
         .unwrap();
