@@ -229,6 +229,7 @@
   "home.link.timbang": "Papan penimbang tara",
   "home.link.repo": "Kod sumber",
   "home.link.android": "Aplikasi Android (APK)",
+  "home.link.agent": "Tanya Kekal dengan suara (ejen AI)",
   "home.link.video": "Video penerangan",
   "wallet.why": "Kedai dan penimbang tara menandatangani dengan dompet Solana sendiri yang ditetapkan ke devnet (Phantom, Solflare, Backpack). Dompet membayar yuran rangkaian yang kecil; Kekal tidak pernah memegang kunci dompet anda.",
   "wallet.none": "Tiada dompet Solana ditemui dalam pelayar ini. Pasang satu dan tukar ke devnet, atau",

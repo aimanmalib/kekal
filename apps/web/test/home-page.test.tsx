@@ -49,20 +49,48 @@ describe("reviewer links", () => {
       expect(repoOnly).toContain('href="https://code.example/kekal"');
       expect(repoOnly).toContain(dict["home.link.repo"]);
       expect(repoOnly).not.toContain(dict["home.link.video"]);
+      expect(repoOnly).not.toContain(dict["home.link.agent"]);
       expect(repoOnly).not.toContain(fill(dict["home.judge.program"], { network }));
       const all = renderToStaticMarkup(
-        <JudgeLinks t={t} videoUrl="https://video.example/k" repoUrl="https://code.example/kekal" program={program} network={network} />,
+        <JudgeLinks
+          t={t}
+          videoUrl="https://video.example/k"
+          repoUrl="https://code.example/kekal"
+          androidUrl="https://apk.example/k"
+          agentUrl="https://agent.example/talk?agent_id=k"
+          program={program}
+          network={network}
+        />,
       );
       expect(all).toContain(`aria-label="${dict["home.judge.label"]}"`);
       expect(all).toContain('href="https://video.example/k"');
+      expect(all).toContain(`<a href="https://agent.example/talk?agent_id=k">${dict["home.link.agent"]}</a>`);
       expect(all).toContain(`href="${program.explorer}"`);
       expect(all).toContain(fill(dict["home.judge.program"], { network }));
       // The full address stays available on the link; the visible text is shortened so it fits a phone.
       expect(all).toContain(`title="${program.id}"`);
       expect(all).toContain("Prog…1111");
-      // Order on the page: video, source code, program.
+      // Order on the page: video, source code, Android app, voice agent, program.
       expect(all.indexOf("video.example")).toBeLessThan(all.indexOf("code.example"));
-      expect(all.indexOf("code.example")).toBeLessThan(all.indexOf(program.explorer));
+      expect(all.indexOf("code.example")).toBeLessThan(all.indexOf("apk.example"));
+      expect(all.indexOf("apk.example")).toBeLessThan(all.indexOf("agent.example"));
+      expect(all.indexOf("agent.example")).toBeLessThan(all.indexOf(program.explorer));
+    }
+  });
+  it("show the voice agent link on its own, as a plain link, and leave it out while it is null", () => {
+    for (const [lang, dict] of langs) {
+      const t = translator(lang);
+      const agentOnly = renderToStaticMarkup(
+        <JudgeLinks t={t} videoUrl={null} repoUrl={null} agentUrl="https://agent.example/talk" program={null} network="devnet" />,
+      );
+      expect(agentOnly, lang).toContain(`<a href="https://agent.example/talk">${dict["home.link.agent"]}</a>`);
+      // A link only: nothing from the agent's site runs on the page.
+      expect(agentOnly, lang).not.toMatch(/<(script|iframe)/);
+      const noAgent = renderToStaticMarkup(
+        <JudgeLinks t={t} videoUrl="https://video.example/k" repoUrl={null} agentUrl={null} program={null} network="devnet" />,
+      );
+      expect(noAgent, lang).toContain('href="https://video.example/k"');
+      expect(noAgent, lang).not.toContain(dict["home.link.agent"]);
     }
   });
 });
@@ -131,9 +159,12 @@ describe("home page", () => {
     vi.stubEnv("KEKAL_CLUSTER", "devnet");
     vi.stubEnv("KEKAL_PROGRAM_DEPLOYED", "false");
     const html = await render("en");
-    const { repoUrl, videoUrl } = app.web.home as { repoUrl: string | null; videoUrl: string | null };
-    expect(html.includes("judge-links")).toBe(Boolean(repoUrl || videoUrl));
+    const { repoUrl, videoUrl, androidUrl, agentUrl } = app.web.home as Record<"repoUrl" | "videoUrl" | "androidUrl" | "agentUrl", string | null>;
+    expect(html.includes("judge-links")).toBe(Boolean(repoUrl || videoUrl || androidUrl || agentUrl));
     if (repoUrl) expect(html).toContain(`href="${repoUrl}"`);
+    expect(agentUrl === null || agentUrl.startsWith("https://"), String(agentUrl)).toBe(true);
+    if (agentUrl) expect(html).toContain(`<a href="${agentUrl}">${en["home.link.agent"]}</a>`);
+    else expect(html).not.toContain(en["home.link.agent"]);
   });
 });
 

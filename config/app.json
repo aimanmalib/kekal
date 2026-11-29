@@ -303,10 +303,11 @@
       "card": { "pdfWidth": 297.64, "pdfHeight": 419.53, "pngWidth": 900, "pngHeight": 1272, "qrMargin": 2 }
     },
     "home": {
-      "_doc": "Home page. repoUrl / videoUrl / androidUrl null = link not shown (set when the repository is public, the video exists and the Android release is published). whySourceUrl is the source linked under the insurance sentence in the Why section. The live numbers are reused for statsCacheSecs between visitors; a read slower than statsTimeoutMs leaves them out of that page view.",
+      "_doc": "Home page. repoUrl / videoUrl / androidUrl / agentUrl null = link not shown (set when the repository is public, the video exists, the Android release is published and the voice agent is public). agentUrl is Ask Kekal, a public voice agent (ElevenLabs) that explains Kekal; a plain link, nothing is embedded. whySourceUrl is the source linked under the insurance sentence in the Why section. The live numbers are reused for statsCacheSecs between visitors; a read slower than statsTimeoutMs leaves them out of that page view.",
       "repoUrl": "https://github.com/aimanmalib/kekal",
       "videoUrl": "https://youtu.be/7LOC3vipAxU",
       "androidUrl": "https://github.com/aimanmalib/kekal/releases/latest",
+      "agentUrl": "https://elevenlabs.io/app/talk-to?agent_id=agent_6801m8jyss73efqsdptr3drmaz7q",
       "whySourceUrl": "https://mcscertified.com/installers/help-resources/insurance-backed-guarantee-products/",
       "statsCacheSecs": 60,
       "statsTimeoutMs": 3000
