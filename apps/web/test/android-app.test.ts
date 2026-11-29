@@ -24,13 +24,20 @@ const twa = JSON.parse(readFileSync(new URL("apps/android/twa-manifest.json", ro
 };
 
 describe("Digital Asset Links", () => {
-  it("states the configured app and certificates", () => {
-    const [statement, ...rest] = assetLinks();
-    expect(rest).toEqual([]);
-    expect(statement).toEqual({
-      relation: ["delegate_permission/common.handle_all_urls"],
-      target: { namespace: "android_app", package_name: app.web.android.packageName, sha256_cert_fingerprints: app.web.android.sha256CertFingerprints },
-    });
+  it("states each configured app with the certificates", () => {
+    const names = [app.web.android.packageName, ...app.web.android.otherPackageNames];
+    expect(names).toContain("com.sasateguh.kekal.seeker");
+    expect(assetLinks()).toEqual(
+      names.map((name) => ({
+        relation: ["delegate_permission/common.handle_all_urls"],
+        target: { namespace: "android_app", package_name: name, sha256_cert_fingerprints: app.web.android.sha256CertFingerprints },
+      })),
+    );
+  });
+
+  it("names the native Seeker app's package as built in apps/seeker", () => {
+    const gradle = readFileSync(new URL("apps/seeker/app/build.gradle.kts", root), "utf8");
+    expect(gradle).toContain(`applicationId = "${app.web.android.otherPackageNames[0]}"`);
   });
 
   it("serves no statement without a fingerprint, and refuses a malformed one", () => {

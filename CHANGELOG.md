@@ -3,7 +3,9 @@
 All notable changes to this project are listed here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
-## [Unreleased]
+## [0.3.0] - 2026-11-29
+
+A native Android app for Seeker, on the last day of the hackathon.
 
 ### Added
 
@@ -16,6 +18,7 @@ All notable changes to this project are listed here. The format follows
 ### Fixed
 
 - Listen on iPhones: the card audio answers byte-range requests (206), which iOS Safari needs to play it.
+- Wallets can verify the native app's identity: `/.well-known/assetlinks.json` also states `com.sasateguh.kekal.seeker`.
 
 ## [0.2.0] - 2026-11-29
 
@@ -49,5 +52,6 @@ The version submitted to the Dev3pack Global Hackathon (27–29 Nov 2026).
   and last check-in.
 - A demo video narrated by an AI clone of the builder's voice.
 
+[0.3.0]: https://github.com/aimanmalib/kekal/releases/tag/v0.3.0
 [0.2.0]: https://github.com/aimanmalib/kekal/releases/tag/v0.2.0
 [0.1.0]: https://github.com/aimanmalib/kekal/releases/tag/v0.1.0

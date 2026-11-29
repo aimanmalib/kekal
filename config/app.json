@@ -332,8 +332,9 @@
       "identityIcon": "icons/icon-192.png"
     },
     "android": {
-      "_doc": "The Android app (apps/android, a Trusted Web Activity of the site, ADR 0040). /.well-known/assetlinks.json states that packageName, signed with a certificate whose SHA-256 is in sha256CertFingerprints, may open this site full screen without a browser bar. Must match packageId and fingerprints in apps/android/twa-manifest.json (a test checks). An empty fingerprint list serves an empty statement list.",
+      "_doc": "The Android app (apps/android, a Trusted Web Activity of the site, ADR 0040). /.well-known/assetlinks.json states that packageName, signed with a certificate whose SHA-256 is in sha256CertFingerprints, may open this site full screen without a browser bar. Must match packageId and fingerprints in apps/android/twa-manifest.json (a test checks). An empty fingerprint list serves an empty statement list. otherPackageNames: further apps signed by the same certificates (apps/seeker, the native app, ADR 0041), so wallets can verify their identity too.",
       "packageName": "com.sasateguh.kekal",
+      "otherPackageNames": ["com.sasateguh.kekal.seeker"],
       "sha256CertFingerprints": [
         "09:55:90:63:08:C1:63:57:EA:3B:7A:F9:E1:75:D6:BB:72:1B:66:40:75:56:FA:BA:A7:DD:8F:84:BE:EE:4F:0A"
       ]
