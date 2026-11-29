@@ -135,7 +135,15 @@
       "maxClaimSecs": 60,
       "maxClaimBytes": 1500000,
       "transcribeDailyCap": 60,
-      "transcribePerWarrantyDaily": 5
+      "transcribePerWarrantyDaily": 5,
+      "storage": {
+        "_doc": "Supabase Storage as a second cache for the read-aloud audio, so a redeploy (which loses the local disk) does not mean a new paid generation. Order: local disk, then this bucket, then ElevenLabs; a generated file is kept on disk and uploaded here, and a file found here is written to disk too. On only when enabled is true and the variables urlEnv and keyEnv name are both set on the server (the service role key never reaches a browser; the bucket is private). Each call gives up after timeoutMs, and any failure counts as a miss, so the voice works exactly as without it. Objects are named by the same content hash as the files on disk.",
+        "enabled": true,
+        "urlEnv": "SUPABASE_URL",
+        "keyEnv": "SUPABASE_SERVICE_ROLE_KEY",
+        "bucket": "kekal-voice",
+        "timeoutMs": 2500
+      }
     },
     "locales": {
       "_doc": "A valid ?<queryParam>=<lang> on any page wins for that request and is saved in the cookie; otherwise the cookie, then Accept-Language, then fallback.",

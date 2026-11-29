@@ -1,11 +1,14 @@
 // Read-aloud audio and spoken-claim text with their limits (ADR 0038). Each distinct text is generated once and kept
 // on disk; only generations count against web.voice.dailyCap and perWarrantyDaily, so replaying a card is free.
+// Supabase Storage (web.voice.storage), when configured, is a second cache between the disk and ElevenLabs, so a
+// redeploy does not mean paying for the same audio again. A Storage hit counts against no limit.
 import { createHash } from "node:crypto";
 import { mkdir, readFile, rename, writeFile } from "node:fs/promises";
-import { join } from "node:path";
+import { basename, join } from "node:path";
 import { webConfig } from "../web-config";
 import type { Lang } from "../i18n";
 import { speak, transcribe, type VoiceConfig } from "./elevenlabs";
+import type { VoiceStorage } from "./storage";
 
 const DAY = 86_400;
 
@@ -16,10 +19,13 @@ export interface VoiceDeps {
   now: number;
   fetch?: typeof fetch;
   cfg?: VoiceConfig;
+  /** The second cache layer; absent or null when Storage is off. */
+  storage?: VoiceStorage | null;
 }
 
 export type Failure = { ok: false; status: number; error: string; retryAfterSecs?: number };
-export type AudioResult = { ok: true; audio: Uint8Array; cached: boolean } | Failure;
+/** `cached` is true for a disk or Storage hit; `storage` is true only for a Storage hit. */
+export type AudioResult = { ok: true; audio: Uint8Array; cached: boolean; storage?: boolean } | Failure;
 export type TextResult = { ok: true; text: string } | Failure;
 
 const capped = (now: number): Failure => ({ ok: false, status: 429, error: "voice_cap", retryAfterSecs: DAY - (now % DAY) });
@@ -31,6 +37,30 @@ async function withinLimits(d: VoiceDeps, kind: "tts" | "stt", warranty: string,
 }
 
 const inflight = new Map<string, Promise<Uint8Array>>();
+const lookups = new Map<string, Promise<Uint8Array | null>>();
+
+/** Writes `audio` to `file` through a temporary name, so a reader never sees half a file. */
+async function keep(file: string, cacheDir: string, audio: Uint8Array, now: number): Promise<void> {
+  await mkdir(cacheDir, { recursive: true });
+  const tmp = `${file}.${process.pid}.${now}.tmp`;
+  await writeFile(tmp, audio);
+  await rename(tmp, file);
+}
+
+/** The copy in Supabase Storage, also written to the disk cache (best effort); null on a miss. One lookup per file at a time. */
+function fromStorage(file: string, storage: VoiceStorage, d: VoiceDeps): Promise<Uint8Array | null> {
+  let job = lookups.get(file);
+  if (!job) {
+    job = (async () => {
+      const audio = await storage.get(basename(file));
+      if (audio) await keep(file, d.cacheDir, audio, d.now).catch((e: Error) => console.error("voice: keep stored audio", e.message));
+      return audio;
+    })().catch(() => null);
+    lookups.set(file, job);
+    void job.then(() => lookups.delete(file));
+  }
+  return job;
+}
 
 /** Where generated audio is kept: KEKAL_VOICE_CACHE_DIR (the image points it at the data volume), else web.voice.cacheDir under `cwd`. */
 export function voiceCacheDir(env: Record<string, string | undefined> = process.env, cwd: string = process.cwd()): string {
@@ -53,15 +83,21 @@ export async function statusAudio(warranty: string, text: string, lang: Lang, d:
     // not generated yet
   }
   let job = inflight.get(file);
+  if (!job && d.storage) {
+    const stored = await fromStorage(file, d.storage, d);
+    if (stored) return { ok: true, audio: stored, cached: true, storage: true };
+    // A generation may have started while Storage was asked.
+    job = inflight.get(file);
+  }
   if (!job) {
     if (!(await withinLimits(d, "tts", warranty, cfg.dailyCap, cfg.perWarrantyDaily))) return capped(d.now);
     const key = d.key;
+    const storage = d.storage;
     job = (async () => {
       const audio = await speak(text, lang, key, cfg, d.fetch);
-      await mkdir(d.cacheDir, { recursive: true });
-      const tmp = `${file}.${process.pid}.${d.now}.tmp`;
-      await writeFile(tmp, audio);
-      await rename(tmp, file);
+      await keep(file, d.cacheDir, audio, d.now);
+      // Not awaited: the listener does not wait for the upload, and put never throws.
+      if (storage) void storage.put(basename(file), audio);
       return audio;
     })();
     inflight.set(file, job);

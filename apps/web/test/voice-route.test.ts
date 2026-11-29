@@ -115,6 +115,31 @@ describe("GET /api/warranty/[pda]/voice byte ranges", () => {
     expect(res.headers.get("x-voice-cache")).toBe("miss");
   });
 
+  it("says storage on a Supabase Storage hit, with or without a Range", async () => {
+    stub.statusAudio.mockResolvedValue({ ok: true, audio: AUDIO, cached: true, storage: true } satisfies AudioResult);
+    const whole = await get();
+    expect(whole.status).toBe(200);
+    expect(whole.headers.get("x-voice-cache")).toBe("storage");
+    const part = await get({ range: "bytes=0-1" });
+    expect(part.status).toBe(206);
+    expect(part.headers.get("x-voice-cache")).toBe("storage");
+    expect(await bytes(part)).toEqual([0, 1]);
+  });
+
+  it("passes no Storage client unless both Supabase variables are set", async () => {
+    const { urlEnv, keyEnv: storageKeyEnv } = app.web.voice.storage;
+    delete process.env[urlEnv];
+    delete process.env[storageKeyEnv];
+    await get();
+    expect(stub.statusAudio.mock.lastCall?.[3].storage).toBeNull();
+    process.env[urlEnv] = "https://project.supabase.test";
+    process.env[storageKeyEnv] = "service-key";
+    await get();
+    expect(stub.statusAudio.mock.lastCall?.[3].storage).not.toBeNull();
+    delete process.env[urlEnv];
+    delete process.env[storageKeyEnv];
+  });
+
   it("keeps voice_off, the daily cap and voice_failed as they were when a Range is sent", async () => {
     delete process.env[keyEnv];
     const off = await get({ range: "bytes=0-1" });
