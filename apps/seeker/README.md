@@ -41,6 +41,6 @@ On an Android 14 (API 34, x86_64) emulator with the Mobile Wallet Adapter Fake W
 [mobile-wallet-adapter releases](https://github.com/solana-mobile/mobile-wallet-adapter/releases)) against the live
 site: connect, authorize, sign the challenge, the site's signature check and the shop board, recorded end to end.
 
-Not yet: a Seeker or another real phone, and shop actions (check-in, deposit, issuing a card), which stay on the
-website's shop board. The wallet shows "verification failed" for the app's identity until this package is added to the
-site's `/.well-known/assetlinks.json`.
+The site's `/.well-known/assetlinks.json` states this package with the release certificate, so the wallet shows the
+app's identity as verified. Not yet: a Seeker or another real phone, and shop actions (check-in, deposit, issuing a card),
+which stay on the website's shop board.

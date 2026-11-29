@@ -31,7 +31,8 @@ The TWA therefore does not qualify, whatever it does.
 ## Consequences
 
 - Tested on an Android 14 emulator with the Mobile Wallet Adapter Fake Wallet (v2.2.1): connect, authorize, sign the
-  challenge, server check, shop board. Not yet run on a Seeker or another real phone.
-- The wallet shows "verification failed" for the app's identity: `/.well-known/assetlinks.json` lists only the TWA
-  package. Adding this package there is a follow-up.
+  challenge, server check, shop board; the signed release APK and a recording are on GitHub release v0.3.0. Not yet run
+  on a Seeker or another real phone.
+- `/.well-known/assetlinks.json` states this package too (config `web.android.otherPackageNames`, same certificate), so
+  wallets can verify the app's identity: the Fake Wallet shows "Verification successful".
 - Check-in, deposits and issuing a card from the phone are not in the app yet; the website does them.
