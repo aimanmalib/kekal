@@ -29,14 +29,24 @@ must not happen:
 ## Invariants
 
 Checked by the property tests after every step of four seeded random walks of 200 steps over three shops
-([ADR 0005](decisions/0005-property-and-attack-tests.md), `programs/kekal/tests/test_invariants.rs`):
+([ADR 0005](decisions/0005-property-and-attack-tests.md), [ADR 0037](decisions/0037-invariant-random-walks.md),
+`programs/kekal/tests/test_invariants.rs`; longer runs through `KEKAL_FUZZ_*`, see [MEASURED.md](MEASURED.md)):
 
 - **I1** For every shop, the vault's token balance is at least `free + locked`. Accounting never reads the token balance.
 - **I2** `locked` equals the sum of reserves of the shop's Active and Claimed warranties.
 - **I3** A warranty's reserve leaves `locked` exactly once: issued reserves = `locked + paid_amount + released_amount`,
   and a Paid out or Released warranty never changes again. Holders' token accounts together hold exactly `paid_amount`.
-- **I4** Only the holder moves claim rights and only the owner moves the free balance: a stranger's claim, transfer,
-  escalation or withdrawal fails and leaves every shop and warranty as it was.
+- **I4** Only the holder moves claim rights and only the owner moves the free balance: every privileged instruction sent
+  with another actor signing, or with one account it checks swapped for another of the same kind, fails and changes no
+  account except the fee payer's lamports, by the fee.
+- **I5** No token is created or lost anywhere: the sum of every token account of the mint is constant, and each vault
+  holds exactly `free + locked` plus tokens sent to it directly. Lamports only leave signers, by rent and the fee.
+- **I6** Each warranty pays its reserve once, in full, to the holder of record at that time; earlier holders get nothing.
+- **I7** Warranty, claim and shop statuses move only along the edges of the instruction sent, on the account it targets,
+  and reserves move only once due. Fixed fields never change; a warranty has at most one open claim.
+- **I8** The shop's counters (active, open claims, issued, paid, released) and free balance match its warranties and
+  the deposits and withdrawals made.
+- **I9** A withdrawal above the free balance always fails: the reserve of a live warranty never leaves through `withdraw`.
 - **Liveness** From every non-final state, advancing the clock and sending only permissionless instructions, signed by
   a stranger, brings the reserve out of `locked`. Each exit is refused one second before its deadline and accepted at
   the first allowed second.
@@ -121,3 +131,8 @@ windows never overlap; checked arithmetic with overflow checks on; distinct PDA 
 the relayer only at index 0 and in the named rent-payer slots, no lookup tables, no compute-budget, system or nonce
 instructions; signatures verified before any quota is spent; timing-safe cookie MAC; nonces burned in one SQL
 statement on every attempt.
+
+Found later by the long random walk ([ADR 0037](decisions/0037-invariant-random-walks.md)), Info, no change:
+`resolve_dispute` with `buyer_wins = false` pays nothing, so it does not check the payout accounts; the token account
+they name is still created, with the rent of the transaction's payer. The relayer does not accept `resolve_dispute`, so
+only the arbiter's own transaction pays for it.
