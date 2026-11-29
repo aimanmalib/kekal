@@ -1,0 +1,28 @@
+<resources>
+    <string name="app_name">Kekal</string>
+    <string name="title">Kekal</string>
+    <string name="tagline">A warranty that outlives the shop.</string>
+    <string name="intro">For shops: connect the wallet that owns your Kekal shop on Solana devnet, sign in, and see your locked reserve, live warranties, open claims and when your shop last checked in.</string>
+    <string name="connect_note">Mobile Wallet Adapter: Seed Vault on Seeker, or any Android wallet such as Phantom, Solflare or the Fake Wallet.</string>
+    <string name="connected">Connected: %1$s</string>
+    <string name="sign_in">Sign in to Kekal</string>
+    <string name="sign_in_note">Your wallet signs a one-time challenge from kekal.sasateguh.com. No transaction, no fee.</string>
+    <string name="signed_in">Signed in as %1$s. The Kekal server checked your wallet\'s signature.</string>
+    <string name="shop_heading">Your shop on devnet</string>
+    <string name="no_shop">This wallet has no Kekal shop yet. A shop opens one from the shop board on the website, or try the no-wallet demo below.</string>
+    <string name="shop_active">Status: checking in</string>
+    <string name="shop_dormant">Status: dormant. Every live warranty can now be paid to its buyer.</string>
+    <string name="reserve_locked">Reserve locked for warranties: %1$s kUSD (test token)</string>
+    <string name="reserve_free">Free balance: %1$s kUSD</string>
+    <string name="live_warranties">Live warranties: %1$d</string>
+    <string name="open_claims">Open claims: %1$d</string>
+    <string name="last_check_in">Last check-in: %1$s</string>
+    <string name="silent_at">Marked silent if no check-in: %1$s</string>
+    <string name="open_shop_page">Open the public shop page</string>
+    <string name="refresh">Refresh</string>
+    <string name="disconnect">Disconnect</string>
+    <string name="open_demo">Try the no-wallet demo (opens the browser)</string>
+    <string name="error_wallet">The wallet did not complete the request (%1$s).</string>
+    <string name="error_server">The Kekal server refused: %1$s</string>
+    <string name="error_network">No connection to kekal.sasateguh.com. Try again.</string>
+</resources>

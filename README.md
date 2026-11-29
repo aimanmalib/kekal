@@ -2,7 +2,7 @@
 
 <h1 align="center">Kekal</h1>
 
-<p align="center"><a href="https://github.com/aimanmalib/kekal/actions/workflows/ci.yml"><img src="https://github.com/aimanmalib/kekal/actions/workflows/ci.yml/badge.svg?branch=main" alt="CI"></a> <img src="https://img.shields.io/badge/Solana-Anchor%201.2.2-12261F?style=flat-square" alt="Solana, Anchor 1.2.2"> <img src="https://img.shields.io/badge/program%20tests-73%20passing-E8A23A?style=flat-square" alt="72 program tests passing"> <img src="https://img.shields.io/badge/license-MIT-F4F1EA?style=flat-square" alt="MIT license"><br>
+<p align="center"><a href="https://github.com/aimanmalib/kekal/actions/workflows/ci.yml"><img src="https://github.com/aimanmalib/kekal/actions/workflows/ci.yml/badge.svg?branch=main" alt="CI"></a> <img src="https://img.shields.io/badge/Solana-Anchor%201.2.2-12261F?style=flat-square" alt="Solana, Anchor 1.2.2"> <img src="https://img.shields.io/badge/program%20tests-73%20passing-E8A23A?style=flat-square" alt="73 program tests passing"> <img src="https://img.shields.io/badge/license-MIT-F4F1EA?style=flat-square" alt="MIT license"><br>
 <a href="https://kekal.sasateguh.com/demo">Live demo</a> · <a href="https://youtu.be/e6nSit_1D44">Demo video</a> · <a href="#status">Status</a> · <a href="#run-it-yourself">Run it</a> · <a href="#limits">Limits</a> · <a href="#bahasa-melayu">Bahasa Melayu</a></p>
 
 **The warranty that outlives the shop.** For each sale a shop locks a small reserve in a Solana program. If the shop goes
@@ -74,9 +74,15 @@ The parts around the program (web app, fee relayer, keeper) and the money flow a
   aloud and turns a spoken claim into text, in English and Malay, with a stock voice
   ([ADR 0038](docs/decisions/0038-voice-elevenlabs.md)). On Android, the shop and arbiter boards connect a phone wallet
   (Seeker Seed Vault, Phantom, Solflare) through the [Solana Mobile Wallet Adapter](https://docs.solanamobile.com), and
-  the site installs as an Android app ([ADR 0040](docs/decisions/0040-solana-mobile.md)).
+  the site installs as an Android app ([ADR 0040](docs/decisions/0040-solana-mobile.md)). A native Kotlin app for Seeker signs a
+  shop in through Seeker Connect ([ADR 0041](docs/decisions/0041-native-seeker-app.md)).
   [`/api/health`](https://kekal.sasateguh.com/api/health) lists all three under `features`.
-- **Android app:** the live site as a Trusted Web Activity ([`apps/android`](apps/android)), package
+- **Native app for Seeker:** [`apps/seeker`](apps/seeker), from the official Solana Mobile template (Kotlin, Jetpack
+  Compose, Seeker Connect), package `com.sasateguh.kekal.seeker`. A shop connects its wallet, signs the site's sign-in
+  challenge (no transaction, no fee) and sees its shop from devnet: status, locked reserve, live warranties, open claims,
+  last check-in. Tested on an Android 14 emulator with the Mobile Wallet Adapter Fake Wallet; a signed APK and the
+  recording are attached to the GitHub release. Not yet on a real Seeker.
+- **Android app (web):** the live site as a Trusted Web Activity ([`apps/android`](apps/android)), package
   `com.sasateguh.kekal`, tied to the site by Digital Asset Links; a signed release APK is attached to the GitHub release.
   Not yet in the Solana dApp Store, and not yet tried with a wallet app on a real phone.
 
@@ -119,8 +125,8 @@ with status 0; the counts are in the next section. The first `anchor build` comp
 
 ## Tests
 
-Counts measured on 25 Nov 2026, the web app and video cut tests again on 28 Nov; commands and run times are on the
-[measurements page](docs/MEASURED.md).
+Counts from CI on 29 Nov 2026 (the video cut tests on 28 Nov, the lifecycle runs on 25 Nov); commands and run times are
+on the [measurements page](docs/MEASURED.md).
 
 [CI](.github/workflows/ci.yml) runs on every push to `main`: format, `anchor build`, the IDL check, clippy and the program tests;
 then lint, typecheck, the SDK, server, keeper, script and web tests, the Postgres store tests and the web build. The local
@@ -131,13 +137,13 @@ validator runs and the browser tests stay in `scripts/gerbang-ujian.sh` and `scr
 |-------|-------|-------|--------|
 | Program tests (LiteSVM, fixed clock, no sleeps) | `programs/kekal/tests/` | 73 | pass |
 | SDK tests (PDAs, instruction builders, decoders, hashing vectors) | `packages/sdk/test/` | 55 | pass |
-| Web app tests (RPC proxy, fee relayer, sessions, request limits, demo, warranty page, shop board, cards, locales, program status, home page, form images, public shop page, shared warranty reads) | `apps/web/test/` | 292 | pass |
-| Script tests (cluster config, locales, how warranties are issued, deploy checks, RPC pacing) | `scripts/test/` | 22 | pass |
+| Web app tests (RPC proxy, fee relayer, sessions, request limits, demo, warranty page, shop board, cards, locales, program status, home page, form images, public shop page, shared warranty reads, voice, audio byte ranges) | `apps/web/test/` | 342 | pass |
+| Script tests (cluster config, locales, how warranties are issued, deploy checks, RPC pacing) | `scripts/test/` | 23 | pass |
 | Keeper tests (heartbeats, dormant shops, due settling steps, image bundle) | `apps/keeper/test/` | 10 | pass |
 | Deploy script tests (uptime alerts, image smoke test, proxy route template) | `scripts/test/deploy.test.sh` | 9 | pass |
 | Video cut tests (narration timing, subtitle splitting, cut file, explorer shots) | `scripts/video/test_cut.py` | 22 | pass |
 | Server package tests (store on SQLite, keys, RPC failover, demo shop funding) | `packages/server/test/` | 22 | pass |
-| Store tests on a throwaway Postgres container | `scripts/test-postgres.sh` | 9 | pass |
+| Store tests on a throwaway Postgres container | `scripts/test-postgres.sh` | 19 | pass |
 | Lifecycle paths A to E on a local validator | `scripts/lifecycle.ts` | 5 | pass |
 | Lifecycle paths A to E on devnet ([transactions](docs/MEASURED.md)) | `scripts/lifecycle.ts --cluster devnet` | 5 | pass |
 | Browser tests (Playwright: Chromium desktop and WebKit iPhone 13) | `e2e/tests/` | 7 per browser | pass |
@@ -239,6 +245,7 @@ Kick Off was on 27 Nov 2026 at 15:00 UTC. The tag
 | 29 Nov | The live site and keeper moved to the Supabase Postgres store: the adapter from 25 Nov switched on, rows copied from SQLite with matching counts, the live demo run again to the payout | configuration only |
 | 29 Nov | Property tests: nine invariants instead of four (conservation, one exact payout, allowed status edges, counters, locked reserve) and wrong-signer and swapped-account transactions mixed into the random walks; 104,100 steps with no violation; 73 program tests. No program change | `c9a19f3` to `b5bd0af` |
 | 29 Nov | Solana Mobile: the Mobile Wallet Adapter entry in the shop and arbiter wallet picker on Android (EN + BM texts), a web manifest and icons, `/.well-known/assetlinks.json`, and the site as an Android app (Trusted Web Activity, signed APK and AAB) | `38befd4` to `e3e9ab6` |
+| 29 Nov | A native Android app for Seeker from the official Solana Mobile template (Kotlin, Seeker Connect): connect, sign the site's sign-in challenge, see the shop from devnet, EN + BM; tested with the Fake Wallet on an emulator. The card audio answers byte ranges (206) so Listen plays in iOS Safari. No program change | `f0bca75`, [`apps/seeker`](apps/seeker) |
 
 ## Related work
 
@@ -299,5 +306,6 @@ Pembeli hanya memegang kad QR; tiada dompet, tiada yuran. Tuntutan yang ditolak 
 Keadaan kini: program sudah dipasang di devnet (alamat di atas) dan kelima-lima laluan lulus di sana. Demo tanpa dompet
 di laman hidup berjalan atas devnet: https://kekal.sasateguh.com/demo (`?lang=ms` untuk Bahasa Melayu). Hanya untuk devnet.
 Kad waranti boleh dibacakan dalam Bahasa Melayu atau Inggeris, dan pembeli boleh menyebut kerosakan untuk tuntutan (ElevenLabs,
-suara stok). Data luar rantaian disimpan dalam Postgres Supabase.
+suara stok). Data luar rantaian disimpan dalam Postgres Supabase. Aplikasi Android asli untuk Seeker (`apps/seeker`) membolehkan
+kedai menyambung dompet, log masuk dengan tandatangan dan melihat kedainya di devnet.
 Butiran penuh, arahan menjalankan dan had projek ada dalam bahagian bahasa Inggeris di atas. Lesen MIT.

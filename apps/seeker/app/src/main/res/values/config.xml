@@ -1,0 +1,8 @@
+<resources>
+    <!-- Change these here, not in the code. -->
+    <string name="kekal_site_url" translatable="false">https://kekal.sasateguh.com</string>
+    <string name="kekal_identity_name" translatable="false">Kekal</string>
+    <string name="kekal_identity_icon" translatable="false">icons/icon-192.png</string>
+    <string name="kekal_chain" translatable="false">solana:devnet</string>
+    <string name="kekal_user_agent" translatable="false">KekalSeeker/0.1.0 (Android)</string>
+</resources>

@@ -1,0 +1,26 @@
+<resources>
+    <string name="tagline">Waranti yang kekal walaupun kedai tutup.</string>
+    <string name="intro">Untuk kedai: sambungkan dompet yang memiliki kedai Kekal anda di Solana devnet, log masuk, dan lihat rizab yang dikunci, waranti yang aktif, tuntutan terbuka dan bila kedai anda kali terakhir melapor diri.</string>
+    <string name="connect_note">Mobile Wallet Adapter: Seed Vault pada Seeker, atau mana-mana dompet Android seperti Phantom, Solflare atau Fake Wallet.</string>
+    <string name="connected">Disambung: %1$s</string>
+    <string name="sign_in">Log masuk ke Kekal</string>
+    <string name="sign_in_note">Dompet anda menandatangani cabaran sekali guna daripada kekal.sasateguh.com. Tiada transaksi, tiada caj.</string>
+    <string name="signed_in">Log masuk sebagai %1$s. Pelayan Kekal sudah menyemak tandatangan dompet anda.</string>
+    <string name="shop_heading">Kedai anda di devnet</string>
+    <string name="no_shop">Dompet ini belum ada kedai Kekal. Kedai dibuka dari papan kedai di laman web, atau cuba demo tanpa dompet di bawah.</string>
+    <string name="shop_active">Status: melapor diri</string>
+    <string name="shop_dormant">Status: dorman. Setiap waranti aktif kini boleh dibayar kepada pembelinya.</string>
+    <string name="reserve_locked">Rizab dikunci untuk waranti: %1$s kUSD (token ujian)</string>
+    <string name="reserve_free">Baki bebas: %1$s kUSD</string>
+    <string name="live_warranties">Waranti aktif: %1$d</string>
+    <string name="open_claims">Tuntutan terbuka: %1$d</string>
+    <string name="last_check_in">Lapor diri terakhir: %1$s</string>
+    <string name="silent_at">Ditanda senyap jika tiada lapor diri: %1$s</string>
+    <string name="open_shop_page">Buka halaman awam kedai</string>
+    <string name="refresh">Muat semula</string>
+    <string name="disconnect">Putuskan sambungan</string>
+    <string name="open_demo">Cuba demo tanpa dompet (buka pelayar)</string>
+    <string name="error_wallet">Dompet tidak menyelesaikan permintaan (%1$s).</string>
+    <string name="error_server">Pelayan Kekal menolak: %1$s</string>
+    <string name="error_network">Tiada sambungan ke kekal.sasateguh.com. Cuba lagi.</string>
+</resources>

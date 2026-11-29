@@ -10,6 +10,12 @@ All notable changes to this project are listed here. The format follows
 - Property tests: nine invariants after every step of the random walks, wrong-signer and swapped-account transactions mixed
   in, sizes and replay from `KEKAL_FUZZ_*`; 73 program tests (ADR 0037). The program itself is unchanged.
 - Home page links for reviewers: the demo video and the Android app.
+- A native Android app for Seeker (`apps/seeker`, ADR 0041): from the official Solana Mobile template (Kotlin, Seeker
+  Connect), a shop connects its wallet, signs in and sees its shop from devnet, in English and Malay.
+
+### Fixed
+
+- Listen on iPhones: the card audio answers byte-range requests (206), which iOS Safari needs to play it.
 
 ## [0.2.0] - 2026-11-29
 
