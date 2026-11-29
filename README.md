@@ -2,7 +2,7 @@
 
 <h1 align="center">Kekal</h1>
 
-<p align="center"><a href="https://github.com/aimanmalib/kekal/actions/workflows/ci.yml"><img src="https://github.com/aimanmalib/kekal/actions/workflows/ci.yml/badge.svg?branch=main" alt="CI"></a> <img src="https://img.shields.io/badge/Solana-Anchor%201.2.2-12261F?style=flat-square" alt="Solana, Anchor 1.2.2"> <img src="https://img.shields.io/badge/program%20tests-72%20passing-E8A23A?style=flat-square" alt="72 program tests passing"> <img src="https://img.shields.io/badge/license-MIT-F4F1EA?style=flat-square" alt="MIT license"><br>
+<p align="center"><a href="https://github.com/aimanmalib/kekal/actions/workflows/ci.yml"><img src="https://github.com/aimanmalib/kekal/actions/workflows/ci.yml/badge.svg?branch=main" alt="CI"></a> <img src="https://img.shields.io/badge/Solana-Anchor%201.2.2-12261F?style=flat-square" alt="Solana, Anchor 1.2.2"> <img src="https://img.shields.io/badge/program%20tests-73%20passing-E8A23A?style=flat-square" alt="72 program tests passing"> <img src="https://img.shields.io/badge/license-MIT-F4F1EA?style=flat-square" alt="MIT license"><br>
 <a href="https://kekal.sasateguh.com/demo">Live demo</a> · <a href="https://youtu.be/e6nSit_1D44">Demo video</a> · <a href="#status">Status</a> · <a href="#run-it-yourself">Run it</a> · <a href="#limits">Limits</a> · <a href="#bahasa-melayu">Bahasa Melayu</a></p>
 
 **The warranty that outlives the shop.** For each sale a shop locks a small reserve in a Solana program. If the shop goes
@@ -129,7 +129,7 @@ validator runs and the browser tests stay in `scripts/gerbang-ujian.sh` and `scr
 
 | Suite | Where | Count | Result |
 |-------|-------|-------|--------|
-| Program tests (LiteSVM, fixed clock, no sleeps) | `programs/kekal/tests/` | 72 | pass |
+| Program tests (LiteSVM, fixed clock, no sleeps) | `programs/kekal/tests/` | 73 | pass |
 | SDK tests (PDAs, instruction builders, decoders, hashing vectors) | `packages/sdk/test/` | 55 | pass |
 | Web app tests (RPC proxy, fee relayer, sessions, request limits, demo, warranty page, shop board, cards, locales, program status, home page, form images, public shop page, shared warranty reads) | `apps/web/test/` | 292 | pass |
 | Script tests (cluster config, locales, how warranties are issued, deploy checks, RPC pacing) | `scripts/test/` | 22 | pass |
@@ -144,10 +144,12 @@ validator runs and the browser tests stay in `scripts/gerbang-ujian.sh` and `scr
 
 The program tests set the clock directly, so every deadline is checked on both sides of its edge: answering at the last
 second of the window passes, one second later fails, and settling for silence fails at that same last second and passes one
-second later. The property tests run seeded random walks of 200 instructions and check four invariants after every step: the vault
-holds at least the shop's free plus locked balance; the locked balance equals the reserves of live warranties; every reserve
-ever issued is either still locked, paid or released, and a paid or released warranty never changes again; and anything a
-stranger tries (claim, transfer, escalation, withdrawal) fails and changes nothing. A liveness test checks that each open
+second later. The property tests run seeded random walks and check nine invariants after every step: the vault covers the books and the
+locked balance equals the live reserves; no token or lamport is created or lost anywhere; each warranty pays its reserve once,
+in full, to its holder of record; statuses move only along the edges the program allows, and only once due; the shop's
+counters match its warranties; and every privileged instruction sent with a wrong signer or a swapped account fails and
+changes nothing. An 18-minute local run of 104,100 steps (15,555 of them adversarial) found no violation
+([measurements](docs/MEASURED.md), [ADR 0037](docs/decisions/0037-invariant-random-walks.md)). A liveness test checks that each open
 state's exit is refused one second early and accepted on time. The attack tests try another shop's vault, a fake mint, a
 warranty paired with the wrong shop, a second payout by another route, a missing signature, a former holder, extreme
 windows and amounts, and a deposit in the wrong mint.
@@ -235,6 +237,7 @@ Kick Off was on 27 Nov 2026 at 15:00 UTC. The tag
 | 29 Nov | Demo video narrated by an AI clone of my voice with a music bed, a recording of the demo under the README title, contributing guide, security policy and changelog, release `v0.1.0` | `c394ce5` to `0eccdf5` |
 | 29 Nov | Voice with ElevenLabs: **Listen** reads the warranty card aloud in English or Malay, and **Say the fault** turns a spoken claim into text the buyer checks and edits before filing it. A stock voice; each text is generated once and cached; daily limits. No program change | `fd1e3a5` |
 | 29 Nov | The live site and keeper moved to the Supabase Postgres store: the adapter from 25 Nov switched on, rows copied from SQLite with matching counts, the live demo run again to the payout | configuration only |
+| 29 Nov | Property tests: nine invariants instead of four (conservation, one exact payout, allowed status edges, counters, locked reserve) and wrong-signer and swapped-account transactions mixed into the random walks; 104,100 steps with no violation; 73 program tests. No program change | `c9a19f3` to `b5bd0af` |
 | 29 Nov | Solana Mobile: the Mobile Wallet Adapter entry in the shop and arbiter wallet picker on Android (EN + BM texts), a web manifest and icons, `/.well-known/assetlinks.json`, and the site as an Android app (Trusted Web Activity, signed APK and AAB) | `38befd4` to `e3e9ab6` |
 
 ## Related work

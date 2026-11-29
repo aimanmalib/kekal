@@ -3,6 +3,14 @@
 All notable changes to this project are listed here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## [Unreleased]
+
+### Added
+
+- Property tests: nine invariants after every step of the random walks, wrong-signer and swapped-account transactions mixed
+  in, sizes and replay from `KEKAL_FUZZ_*`; 73 program tests (ADR 0037). The program itself is unchanged.
+- Home page links for reviewers: the demo video and the Android app.
+
 ## [0.2.0] - 2026-11-29
 
 Voice, Supabase and Solana Mobile, added after the first submission and before the edit deadline.

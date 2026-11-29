@@ -41,6 +41,7 @@ Index of the architecture decision records (ADRs) for Kekal; each record explain
 | [0034](decisions/0034-hackathon-tracks.md) | Hackathon tracks: Best App Overall and Best DeFi only; partner tracks only when their integration runs on the live site | accepted |
 | [0035](decisions/0035-video-cut-v3b.md) | Fourth video cut: a scene of the public shop page built during the hackathon, the home page re-filmed, a louder mix | accepted |
 | [0036](decisions/0036-narration-builder-voice-clone.md) | Demo narration read by an AI clone of the builder's own voice, cut retimed to it, music bed | accepted |
+| [0037](decisions/0037-invariant-random-walks.md) | Random walks also check conservation, exact once-only payouts, allowed and timely status edges, counters and the locked reserve (I5 to I9), and send wrong-signer and wrong-account transactions that must change nothing; size and replay from KEKAL_FUZZ_* | accepted |
 | [0038](decisions/0038-voice-elevenlabs.md) | Voice with ElevenLabs: the card read aloud and a spoken claim, stock voice, cached, daily limits | accepted |
 | [0039](decisions/0039-supabase-store-live.md) | The live site and keeper run on the Supabase Postgres store | accepted |
 | [0040](decisions/0040-solana-mobile.md) | Solana Mobile: Mobile Wallet Adapter on the shop and arbiter boards (Android only) and the site as an Android app (TWA, Digital Asset Links); not yet in the dApp Store | accepted |
