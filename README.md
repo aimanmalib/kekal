@@ -3,12 +3,20 @@
 <h1 align="center">Kekal</h1>
 
 <p align="center"><a href="https://github.com/aimanmalib/kekal/actions/workflows/ci.yml"><img src="https://github.com/aimanmalib/kekal/actions/workflows/ci.yml/badge.svg?branch=main" alt="CI"></a> <img src="https://img.shields.io/badge/Solana-Anchor%201.2.2-12261F?style=flat-square" alt="Solana, Anchor 1.2.2"> <img src="https://img.shields.io/badge/program%20tests-73%20passing-E8A23A?style=flat-square" alt="73 program tests passing"> <img src="https://img.shields.io/badge/license-MIT-F4F1EA?style=flat-square" alt="MIT license"><br>
-<a href="https://kekal.sasateguh.com/demo">Live demo</a> · <a href="https://youtu.be/e6nSit_1D44">Demo video</a> · <a href="#status">Status</a> · <a href="#run-it-yourself">Run it</a> · <a href="#limits">Limits</a> · <a href="#bahasa-melayu">Bahasa Melayu</a></p>
+<a href="https://kekal.sasateguh.com/demo">Live demo</a> · <a href="https://youtu.be/7LOC3vipAxU">Demo video</a> · <a href="https://github.com/aimanmalib/kekal/releases/tag/v0.3.0">Seeker app (APK)</a> · <a href="#status">Status</a> · <a href="#run-it-yourself">Run it</a> · <a href="#limits">Limits</a> · <a href="#bahasa-melayu">Bahasa Melayu</a></p>
 
 **The warranty that outlives the shop.** For each sale a shop locks a small reserve in a Solana program. If the shop goes
 silent, the buyer is paid.
 
 Submitted to the Dev3pack Global Hackathon (27–29 Nov 2026). Built in Malaysia by Aiman Malib.
+
+| Dev3pack track | Where to look |
+|---|---|
+| Best App Overall on Solana | The Anchor program (20 instructions, 73 tests, nine invariants checked on random walks), the [no-wallet live demo](https://kekal.sasateguh.com/demo) that pays out on devnet, [Status](#status) |
+| Best DeFi App on Solana | A reserve per warranty, locked in a program-owned SPL token vault and paid to the holder when the shop goes silent: [How it works](#how-it-works), [`programs/kekal`](programs/kekal) |
+| Best Solana app built with ElevenLabs | **Listen** reads the card aloud (text to speech) and **Say the fault** turns a spoken claim into text (Scribe), in English and Malay: [ADR 0038](docs/decisions/0038-voice-elevenlabs.md), [`apps/web/src/lib/voice`](apps/web/src/lib/voice) |
+| Best Solana app using Supabase | The live site and keeper store their off-chain data in Supabase Postgres: [ADR 0039](docs/decisions/0039-supabase-store-live.md), [`packages/server/src/postgres.ts`](packages/server/src/postgres.ts) |
+| Best Seeker Mobile App | A native Kotlin app from the official Solana Mobile template (Seeker Connect): [`apps/seeker`](apps/seeker), the signed APK and a recording of the wallet flow on [release v0.3.0](https://github.com/aimanmalib/kekal/releases/tag/v0.3.0), [ADR 0041](docs/decisions/0041-native-seeker-app.md) |
 Ringkasan Bahasa Melayu: see the last section, [Bahasa Melayu](#bahasa-melayu).
 
 <p align="center"><img src="docs/media/demo-paid.gif" width="300" alt="The no-wallet demo on an iPhone, live on Solana devnet: the shop does not answer the claim in time, anyone may pay the card holder, the button is pressed and 25.00 kUSD reaches the buyer's card."><br><sub>The no-wallet demo on an iPhone, recorded on the live site (devnet), sped up while the shop's answer window runs out.</sub></p>
@@ -64,9 +72,10 @@ The parts around the program (web app, fee relayer, keeper) and the money flow a
   on the live site in WebKit (iPhone 13) and Chromium ([measurements](docs/MEASURED.md)). A keeper process heartbeats the
   demo shop and sends the steps anyone may send. [`/contoh`](https://kekal.sasateguh.com/contoh) shows all five paths
   from a devnet run, each step linked to its transaction.
-- **Video:** [a 93-second demo](https://youtu.be/e6nSit_1D44) narrated by an AI clone of my own voice (labelled in the video): the home
-  page and the public shop page filmed on the live site, the demo paths, the devnet explorer and a replay of the program
-  tests. Music: Sascha Ende, ende.app (CC BY 4.0) ([measurements](docs/MEASURED.md#demo-video-29-nov-2026)).
+- **Video:** [a 106-second demo](https://youtu.be/7LOC3vipAxU) narrated by an AI clone of my own voice (labelled in the video): the home
+  page and the public shop page filmed on the live site, a claim spoken in Malay and the card read aloud by the site's
+  ElevenLabs stock voice, the demo paths, the devnet explorer and a replay of the program tests. Music: Sascha Ende,
+  ende.app (CC BY 4.0) ([measurements](docs/MEASURED.md#demo-video-cut-5-29-nov-2026)).
 - **Built during the hackathon:** a public page for each shop, [`/kedai/<owner>`](https://kekal.sasateguh.com/kedai/HL5rXKX63SEPURLxuWhjvwZFjuiEamqFsdRciqGaMhm8)
   (see the table under [Built during the hackathon](#built-during-the-hackathon)).
 - **Integrations:** [Supabase](https://supabase.com) Postgres is the live store for the web app and the keeper
@@ -137,7 +146,7 @@ validator runs and the browser tests stay in `scripts/gerbang-ujian.sh` and `scr
 |-------|-------|-------|--------|
 | Program tests (LiteSVM, fixed clock, no sleeps) | `programs/kekal/tests/` | 73 | pass |
 | SDK tests (PDAs, instruction builders, decoders, hashing vectors) | `packages/sdk/test/` | 55 | pass |
-| Web app tests (RPC proxy, fee relayer, sessions, request limits, demo, warranty page, shop board, cards, locales, program status, home page, form images, public shop page, shared warranty reads, voice, audio byte ranges) | `apps/web/test/` | 342 | pass |
+| Web app tests (RPC proxy, fee relayer, sessions, request limits, demo, warranty page, shop board, cards, locales, program status, home page, form images, public shop page, shared warranty reads, voice, audio byte ranges, Android asset links) | `apps/web/test/` | 343 | pass |
 | Script tests (cluster config, locales, how warranties are issued, deploy checks, RPC pacing) | `scripts/test/` | 23 | pass |
 | Keeper tests (heartbeats, dormant shops, due settling steps, image bundle) | `apps/keeper/test/` | 10 | pass |
 | Deploy script tests (uptime alerts, image smoke test, proxy route template) | `scripts/test/deploy.test.sh` | 9 | pass |

@@ -3,6 +3,12 @@
 All notable changes to this project are listed here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## [Unreleased]
+
+### Changed
+
+- Demo video cut 5 (106 s) with the spoken claim and the card read aloud; README table of the hackathon tracks.
+
 ## [0.3.0] - 2026-11-29
 
 A native Android app for Seeker, on the last day of the hackathon.

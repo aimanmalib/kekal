@@ -246,6 +246,20 @@ The same cut read by an AI clone of the builder's voice, retimed to its lines, w
 | Each narration line heard back | ElevenLabs Scribe transcript vs script | 12 of 12 match (one line generated again) |
 | Video cut tests | `pytest scripts/video/test_cut.py` | 22 passed, 0.06 s |
 
+## Demo video, cut 5 (29 Nov 2026)
+
+Cut 4 with two scenes added after the public shop page: a claim spoken in Malay on the live site (Say the fault) and the
+warranty card read aloud by the site's own ElevenLabs stock voice (Listen), filmed on the live devnet site. The cut file
+is [`scripts/video/demo-cut.json`](../scripts/video/demo-cut.json). Published unlisted: https://youtu.be/7LOC3vipAxU, with English subtitles. It
+replaces the 29 Nov cut 4 link. Measured on the finished file:
+
+| Check | Command | Result |
+|---|---|---|
+| Length | `ffprobe -show_entries format=duration` | 105.6 s (video stream 105.5 s), under the 3-minute limit |
+| Loudness | `ffmpeg -af ebur128=peak=true` | -16.6 LUFS integrated, true peak -1.9 dBFS |
+| Published copy | `yt-dlp --print duration,availability` | 106 s, unlisted, plays signed out |
+| Video cut tests | `pytest scripts/video/test_cut.py` | 22 passed, 0.04 s |
+
 ## Public shop page (27 Nov 2026, UTC)
 
 Measured on the live site after deploy `93d656a-202611271621`, showcase shop owner

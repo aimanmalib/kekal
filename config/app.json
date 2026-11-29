@@ -305,7 +305,7 @@
     "home": {
       "_doc": "Home page. repoUrl / videoUrl / androidUrl null = link not shown (set when the repository is public, the video exists and the Android release is published). whySourceUrl is the source linked under the insurance sentence in the Why section. The live numbers are reused for statsCacheSecs between visitors; a read slower than statsTimeoutMs leaves them out of that page view.",
       "repoUrl": "https://github.com/aimanmalib/kekal",
-      "videoUrl": "https://youtu.be/e6nSit_1D44",
+      "videoUrl": "https://youtu.be/7LOC3vipAxU",
       "androidUrl": "https://github.com/aimanmalib/kekal/releases/latest",
       "whySourceUrl": "https://mcscertified.com/installers/help-resources/insurance-backed-guarantee-products/",
       "statsCacheSecs": 60,

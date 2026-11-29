@@ -511,6 +511,85 @@
       "side": "Before paying, anyone can see what the shop has locked."
     },
     {
+      "id": "voice-claim",
+      "kind": "zoom",
+      "clip": "live-v4/voice-ms.mp4",
+      "in": 0.97,
+      "out": 15.245,
+      "speed": 2.5,
+      "dur": 5.71,
+      "crop": [
+        780,
+        780,
+        0,
+        470
+      ],
+      "lines": [
+        [
+          13,
+          0.3
+        ]
+      ],
+      "label": "Built during the hackathon · ElevenLabs · sped up 2.5×",
+      "side": "Say the fault in Malay. The words appear, ready to check."
+    },
+    {
+      "id": "voice-listen",
+      "kind": "zoom",
+      "clip": "live-v4/voice-ms.mp4",
+      "in": 17.46,
+      "out": 19.3,
+      "dur": 1.84,
+      "crop": [
+        780,
+        780,
+        0,
+        300
+      ],
+      "lines": [
+        [
+          14,
+          1.5
+        ]
+      ],
+      "label": "The site's ElevenLabs stock voice (AI)",
+      "side": "Or hear the card read aloud, in Malay or English."
+    },
+    {
+      "id": "voice-listen-card",
+      "kind": "zoom",
+      "clip": "live-v4/voice-ms.mp4",
+      "in": 19.3,
+      "out": 21.651,
+      "dur": 2.351,
+      "crop": [
+        780,
+        780,
+        0,
+        120
+      ],
+      "lines": [],
+      "label": "The site's ElevenLabs stock voice (AI)",
+      "side": "Or hear the card read aloud, in Malay or English."
+    },
+    {
+      "id": "voice-listen-end",
+      "kind": "zoom",
+      "clip": "live-v4/voice-ms.mp4",
+      "in": 21.651,
+      "out": 24.002,
+      "dur": 2.351,
+      "crop": [
+        780,
+        780,
+        0,
+        300
+      ],
+      "lines": [],
+      "label": "The site's ElevenLabs stock voice (AI)",
+      "side": "Or hear the card read aloud, in Malay or English."
+    },
+    {
       "id": "program",
       "kind": "wide",
       "clip": "clips/chromium-explorer-program.webm",
@@ -575,7 +654,7 @@
   },
   "narration": {
     "_doc": "Line lengths of the narration this cut is timed against (narration.json in the voice folder). build refuses a voice whose lines differ by more than toleranceSecs.",
-    "voice": "the builder's AI voice clone (ElevenLabs eleven_v3); the audio is kept outside the repository",
+    "voice": "the builder's AI voice clone (ElevenLabs eleven_v3), and in the voice-listen scene the site's ElevenLabs stock voice; the audio is kept outside the repository",
     "toleranceSecs": 0.05,
     "seconds": {
       "1": 2.4,
@@ -589,7 +668,9 @@
       "9": 6.24,
       "10": 4.88,
       "11": 7.04,
-      "12": 2.72
+      "12": 2.72,
+      "13": 4.96,
+      "14": 4.692
     }
   },
   "closing": {
