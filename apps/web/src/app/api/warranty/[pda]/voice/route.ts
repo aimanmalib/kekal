@@ -1,8 +1,10 @@
 // GET /api/warranty/[pda]/voice?lang=ms: the card read aloud by a stock ElevenLabs voice (ADR 0038), as MP3.
 // The words come from the live warranty and locales; each distinct text is generated once and kept on disk.
 // 404 voice_off when this deployment has no voice key; 429 voice_cap past the daily limits; 502 when the voice API fails.
+// A single Range gets 206 (or 416): iOS Safari plays an <audio> source only from a server that honours byte ranges.
 import { runtimeCluster } from "@/lib/config";
 import { dataStore } from "@/lib/data";
+import { rangedResponse } from "@/lib/http-range";
 import { isLang, translator } from "@/lib/i18n";
 import { requestLang } from "@/lib/request-lang";
 import { voiceKey } from "@/lib/voice/elevenlabs";
@@ -32,11 +34,9 @@ export async function GET(req: Request, { params }: { params: Promise<{ pda: str
     const headers: Record<string, string> = out.retryAfterSecs ? { "retry-after": String(out.retryAfterSecs) } : {};
     return Response.json({ error: out.error }, { status: out.status, headers });
   }
-  return new Response(new Blob([out.audio as BlobPart], { type: "audio/mpeg" }), {
-    headers: {
-      "content-type": "audio/mpeg",
-      "cache-control": "private, max-age=300",
-      "x-voice-cache": out.cached ? "hit" : "miss",
-    },
+  return rangedResponse(req, out.audio, {
+    "content-type": "audio/mpeg",
+    "cache-control": "private, max-age=300",
+    "x-voice-cache": out.cached ? "hit" : "miss",
   });
 }
