@@ -20,6 +20,9 @@ Ringkasan Bahasa Melayu: see the last section, [Bahasa Melayu](#bahasa-melayu).
 2. Watch the [106-second video](https://youtu.be/7LOC3vipAxU).
 3. The program is [`3dTk2T83…Uo3X`](https://explorer.solana.com/address/3dTk2T83xQWAat7iWDjfCzijdCQWhstUxFtwLk8HUo3X?cluster=devnet)
    on devnet; `cargo test -p kekal` runs its 73 tests ([Run it yourself](#run-it-yourself)).
+4. Talk to [Ask Kekal](https://elevenlabs.io/app/talk-to?agent_id=agent_6801m8jyss73efqsdptr3drmaz7q), the voice agent,
+   in English or Malay, or install the [Seeker app](https://github.com/aimanmalib/kekal/releases/tag/v0.3.0) and tap
+   **See a demo shop**.
 
 | Dev3pack track | Where to look |
 |---|---|
