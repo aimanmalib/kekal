@@ -9,6 +9,17 @@
 silent, the buyer is paid.
 
 Submitted to the Dev3pack Global Hackathon (27–29 Nov 2026). Built in Malaysia by Aiman Malib.
+Ringkasan Bahasa Melayu: see the last section, [Bahasa Melayu](#bahasa-melayu).
+
+<p align="center"><img src="docs/media/demo-paid.gif" width="300" alt="The no-wallet demo on an iPhone, live on Solana devnet: the shop does not answer the claim in time, anyone may pay the card holder, the button is pressed and 25.00 kUSD reaches the buyer's card."><br><sub>The no-wallet demo on an iPhone, recorded on the live site (devnet), sped up while the shop's answer window runs out.</sub></p>
+
+## Judges in 2 minutes
+
+1. Open the [live demo](https://kekal.sasateguh.com/demo); no wallet is needed. It issues a real warranty on devnet,
+   the shop stays silent and the buyer is paid in about 70 seconds, each step linked to its transaction.
+2. Watch the [106-second video](https://youtu.be/7LOC3vipAxU).
+3. The program is [`3dTk2T83…Uo3X`](https://explorer.solana.com/address/3dTk2T83xQWAat7iWDjfCzijdCQWhstUxFtwLk8HUo3X?cluster=devnet)
+   on devnet; `cargo test -p kekal` runs its 73 tests ([Run it yourself](#run-it-yourself)).
 
 | Dev3pack track | Where to look |
 |---|---|
@@ -17,9 +28,6 @@ Submitted to the Dev3pack Global Hackathon (27–29 Nov 2026). Built in Malaysia
 | Best Solana app built with ElevenLabs | **Listen** reads the card aloud (text to speech) and **Say the fault** turns a spoken claim into text (Scribe), in English and Malay: [ADR 0038](docs/decisions/0038-voice-elevenlabs.md), [`apps/web/src/lib/voice`](apps/web/src/lib/voice) |
 | Best Solana app using Supabase | The live site and keeper store their off-chain data in Supabase Postgres: [ADR 0039](docs/decisions/0039-supabase-store-live.md), [`packages/server/src/postgres.ts`](packages/server/src/postgres.ts) |
 | Best Seeker Mobile App | A native Kotlin app from the official Solana Mobile template (Seeker Connect): [`apps/seeker`](apps/seeker), the signed APK and a recording of the wallet flow on [release v0.3.0](https://github.com/aimanmalib/kekal/releases/tag/v0.3.0), [ADR 0041](docs/decisions/0041-native-seeker-app.md) |
-Ringkasan Bahasa Melayu: see the last section, [Bahasa Melayu](#bahasa-melayu).
-
-<p align="center"><img src="docs/media/demo-paid.gif" width="300" alt="The no-wallet demo on an iPhone, live on Solana devnet: the shop does not answer the claim in time, anyone may pay the card holder, the button is pressed and 25.00 kUSD reaches the buyer's card."><br><sub>The no-wallet demo on an iPhone, recorded on the live site (devnet), sped up while the shop's answer window runs out.</sub></p>
 
 ## Why
 
