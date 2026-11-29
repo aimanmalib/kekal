@@ -26,7 +26,7 @@ Ringkasan Bahasa Melayu: see the last section, [Bahasa Melayu](#bahasa-melayu).
 | Best App Overall on Solana | The Anchor program (20 instructions, 73 tests, nine invariants checked on random walks), the [no-wallet live demo](https://kekal.sasateguh.com/demo) that pays out on devnet, [Status](#status) |
 | Best DeFi App on Solana | A reserve per warranty, locked in a program-owned SPL token vault and paid to the holder when the shop goes silent: [How it works](#how-it-works), [`programs/kekal`](programs/kekal) |
 | Best Solana app built with ElevenLabs | **Listen** reads the card aloud (text to speech) and **Say the fault** turns a spoken claim into text (Scribe), in English and Malay: [ADR 0038](docs/decisions/0038-voice-elevenlabs.md), [`apps/web/src/lib/voice`](apps/web/src/lib/voice). **Ask Kekal**, a public ElevenLabs voice agent, answers questions about Kekal in English or Malay: [talk to it](https://elevenlabs.io/app/talk-to?agent_id=agent_6801m8jyss73efqsdptr3drmaz7q), [ADR 0042](docs/decisions/0042-ask-kekal-voice-agent.md) |
-| Best Solana app using Supabase | The live site and keeper store their off-chain data in Supabase Postgres: [ADR 0039](docs/decisions/0039-supabase-store-live.md), [`packages/server/src/postgres.ts`](packages/server/src/postgres.ts) |
+| Best Solana app using Supabase | The live site and keeper store their off-chain data in Supabase Postgres, and the read-aloud audio is cached in a private Supabase Storage bucket so it survives a redeploy: [ADR 0039](docs/decisions/0039-supabase-store-live.md), [ADR 0043](docs/decisions/0043-voice-cache-supabase-storage.md), [`packages/server/src/postgres.ts`](packages/server/src/postgres.ts), [`apps/web/src/lib/voice/storage.ts`](apps/web/src/lib/voice/storage.ts) |
 | Best Seeker Mobile App | A native Kotlin app from the official Solana Mobile template (Seeker Connect): [`apps/seeker`](apps/seeker), the signed APK and a recording of the wallet flow on [release v0.3.0](https://github.com/aimanmalib/kekal/releases/tag/v0.3.0), [ADR 0041](docs/decisions/0041-native-seeker-app.md) |
 
 ## Why
@@ -89,7 +89,8 @@ The parts around the program (web app, fee relayer, keeper) and the money flow a
 - **Built during the hackathon:** a public page for each shop, [`/kedai/<owner>`](https://kekal.sasateguh.com/kedai/HL5rXKX63SEPURLxuWhjvwZFjuiEamqFsdRciqGaMhm8)
   (see the table under [Built during the hackathon](#built-during-the-hackathon)).
 - **Integrations:** [Supabase](https://supabase.com) Postgres is the live store for the web app and the keeper
-  ([ADR 0039](docs/decisions/0039-supabase-store-live.md)). [ElevenLabs](https://elevenlabs.io) reads each warranty card
+  ([ADR 0039](docs/decisions/0039-supabase-store-live.md)), and Supabase Storage caches the read-aloud audio
+  ([ADR 0043](docs/decisions/0043-voice-cache-supabase-storage.md)). [ElevenLabs](https://elevenlabs.io) reads each warranty card
   aloud and turns a spoken claim into text, in English and Malay, with a stock voice
   ([ADR 0038](docs/decisions/0038-voice-elevenlabs.md)), and [Ask Kekal](https://elevenlabs.io/app/talk-to?agent_id=agent_6801m8jyss73efqsdptr3drmaz7q), an ElevenLabs voice agent, explains
   Kekal by voice ([ADR 0042](docs/decisions/0042-ask-kekal-voice-agent.md)). On Android, the shop and arbiter boards connect a phone wallet
@@ -330,6 +331,6 @@ Pembeli hanya memegang kad QR; tiada dompet, tiada yuran. Tuntutan yang ditolak 
 Keadaan kini: program sudah dipasang di devnet (alamat di atas) dan kelima-lima laluan lulus di sana. Demo tanpa dompet
 di laman hidup berjalan atas devnet: https://kekal.sasateguh.com/demo (`?lang=ms` untuk Bahasa Melayu). Hanya untuk devnet.
 Kad waranti boleh dibacakan dalam Bahasa Melayu atau Inggeris, dan pembeli boleh menyebut kerosakan untuk tuntutan (ElevenLabs,
-suara stok). Data luar rantaian disimpan dalam Postgres Supabase. Aplikasi Android asli untuk Seeker (`apps/seeker`) membolehkan
+suara stok). Data luar rantaian disimpan dalam Postgres Supabase, dan audio kad dicache dalam Supabase Storage. Aplikasi Android asli untuk Seeker (`apps/seeker`) membolehkan
 kedai menyambung dompet, log masuk dengan tandatangan dan melihat kedainya di devnet.
 Butiran penuh, arahan menjalankan dan had projek ada dalam bahagian bahasa Inggeris di atas. Lesen MIT.

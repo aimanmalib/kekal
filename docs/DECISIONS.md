@@ -47,5 +47,6 @@ Index of the architecture decision records (ADRs) for Kekal; each record explain
 | [0040](decisions/0040-solana-mobile.md) | Solana Mobile: Mobile Wallet Adapter on the shop and arbiter boards (Android only) and the site as an Android app (TWA, Digital Asset Links); not yet in the dApp Store | accepted |
 | [0041](decisions/0041-native-seeker-app.md) | A native Android app for Seeker from the official Solana Mobile template (Kotlin, Seeker Connect): wallet sign-in and the shop board, read-only; the TWA does not qualify for the Seeker track | accepted |
 | [0042](decisions/0042-ask-kekal-voice-agent.md) | Ask Kekal: a public ElevenLabs voice agent (English and Malay, stock voice) that explains Kekal from the README | accepted |
+| [0043](decisions/0043-voice-cache-supabase-storage.md) | The read-aloud audio cached in a private Supabase Storage bucket between the disk and ElevenLabs, fail-safe | accepted |
 
 New decisions: add an ADR as `decisions/NNNN-short-title.md` and a line here.

@@ -317,6 +317,7 @@ paid out in the demo.
 | Voice switched on | `curl /api/health` | `features: ["supabase", "elevenlabs"]` |
 | Card read aloud, first request | `curl /api/warranty/<pda>/voice?lang=ms` | 200 in 1.96 s, 71.5 KB MP3, 8.9 s of speech, `x-voice-cache: miss` |
 | The same, again | same command | 200 in 0.09 s, `x-voice-cache: hit` (no new generation) |
+| Header values since 29 Nov (ADR 0043) | `x-voice-cache` | `hit` (disk), `storage` (Supabase Storage, written back to disk), `miss` (generated, then uploaded) |
 | What the voice says, heard back | ElevenLabs speech to text (Scribe) on the MP3 the site served | MS: "Waranti anda untuk penyaman udara 1.5 HP dipasang. Dibayar, kedai tidak menjawab. 25 QSD telah dibayar kepada kad ini." EN: "Your warranty for air conditioner 1.5 HP installed, paid. The shop went silent. 25K USD has been paid to this card." |
 | Token symbol | the symbol was heard as "QSD" / "25K USD", so the text now says the amount in words (`fb0cdc9`); heard back | "... dibayar kepada kad ini 25 dolar ujian." |
 | Spoken claim | `curl -F audio=@claim.mp3 -F lang=ms /api/warranty/<pda>/voice/claim` | 200 in 2.16 s, text returned: "Aircond saya tak sejuk langsung sejak semalam dan ada air menitis dari unit dalam rumah." (the spoken sentence, apart from one comma) |

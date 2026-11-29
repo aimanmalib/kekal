@@ -10,6 +10,7 @@ All notable changes to this project are listed here. The format follows
 - Demo video cut 5 (106 s) with the spoken claim and the card read aloud; README table of the hackathon tracks.
 - Seeker app 0.1.1: a read-only demo shop from devnet on the main screen.
 - Ask Kekal: a public ElevenLabs voice agent that explains Kekal in English or Malay (ADR 0042).
+- The read-aloud audio is cached in Supabase Storage too, so it survives a redeploy (ADR 0043).
 
 ## [0.3.0] - 2026-11-29
 
