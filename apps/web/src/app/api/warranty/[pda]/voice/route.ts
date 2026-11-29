@@ -1,5 +1,6 @@
 // GET /api/warranty/[pda]/voice?lang=ms: the card read aloud by a stock ElevenLabs voice (ADR 0038), as MP3.
-// The words come from the live warranty and locales; each distinct text is generated once and kept on disk.
+// The words come from the live warranty and locales; each distinct text is generated once and kept on disk, and in
+// Supabase Storage when configured. x-voice-cache: hit (disk), storage (Supabase Storage) or miss (generated now).
 // 404 voice_off when this deployment has no voice key; 429 voice_cap past the daily limits; 502 when the voice API fails.
 // A single Range gets 206 (or 416): iOS Safari plays an <audio> source only from a server that honours byte ranges.
 import { runtimeCluster } from "@/lib/config";
@@ -10,6 +11,7 @@ import { requestLang } from "@/lib/request-lang";
 import { voiceKey } from "@/lib/voice/elevenlabs";
 import { narration } from "@/lib/voice/narration";
 import { statusAudio, voiceCacheDir } from "@/lib/voice/service";
+import { voiceStorage } from "@/lib/voice/storage";
 import { readWarranty } from "@/lib/warranty/read";
 import { readResponse } from "@/lib/warranty/read-response";
 import { termsStore } from "@/lib/warranty/terms-store";
@@ -29,6 +31,7 @@ export async function GET(req: Request, { params }: { params: Promise<{ pda: str
     store: dataStore(),
     cacheDir: voiceCacheDir(),
     now: Math.floor(Date.now() / 1000),
+    storage: voiceStorage(),
   });
   if (!out.ok) {
     const headers: Record<string, string> = out.retryAfterSecs ? { "retry-after": String(out.retryAfterSecs) } : {};
@@ -37,6 +40,6 @@ export async function GET(req: Request, { params }: { params: Promise<{ pda: str
   return rangedResponse(req, out.audio, {
     "content-type": "audio/mpeg",
     "cache-control": "private, max-age=300",
-    "x-voice-cache": out.cached ? "hit" : "miss",
+    "x-voice-cache": out.storage ? "storage" : out.cached ? "hit" : "miss",
   });
 }
