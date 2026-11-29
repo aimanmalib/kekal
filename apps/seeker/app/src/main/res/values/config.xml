@@ -4,5 +4,7 @@
     <string name="kekal_identity_name" translatable="false">Kekal</string>
     <string name="kekal_identity_icon" translatable="false">icons/icon-192.png</string>
     <string name="kekal_chain" translatable="false">solana:devnet</string>
-    <string name="kekal_user_agent" translatable="false">KekalSeeker/0.1.0 (Android)</string>
+    <string name="kekal_user_agent" translatable="false">KekalSeeker/0.1.1 (Android)</string>
+    <!-- A real shop on devnet that the app can show read-only (the public showcase shop of the website). -->
+    <string name="kekal_demo_shop_owner" translatable="false">HL5rXKX63SEPURLxuWhjvwZFjuiEamqFsdRciqGaMhm8</string>
 </resources>

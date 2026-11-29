@@ -20,6 +20,9 @@
     <string name="refresh">Muat semula</string>
     <string name="disconnect">Putuskan sambungan</string>
     <string name="open_demo">Cuba demo tanpa dompet (buka pelayar)</string>
+    <string name="demo_shop">Lihat kedai demo dari devnet</string>
+    <string name="demo_shop_heading">Kedai demo di devnet (baca sahaja)</string>
+    <string name="demo_shop_note">Kedai sebenar yang dibaca dari program Kekal. Log masuk dengan dompet yang memiliki kedai anda untuk melihat kedai anda.</string>
     <string name="error_wallet">Dompet tidak menyelesaikan permintaan (%1$s).</string>
     <string name="error_server">Pelayan Kekal menolak: %1$s</string>
     <string name="error_network">Tiada sambungan ke kekal.sasateguh.com. Cuba lagi.</string>

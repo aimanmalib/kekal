@@ -42,6 +42,7 @@ flowchart LR
 | Web app | `apps/web` | Pages, relayer, broadcast endpoint, read proxy, demo API, wallet sessions. | relayer, demo seller, demo arbiter |
 | Keeper | `apps/keeper` | Every few seconds: heartbeats the demo shop, declares lapsed shops dormant, sends each due permissionless step. | relayer (fee payer only) |
 | Android app | `apps/android` | The live site as a Trusted Web Activity (Bubblewrap project file); `/.well-known/assetlinks.json` ties it to the site (ADR 0040). | none (its signing key stays outside the repository) |
+| Seeker app | `apps/seeker` | Native Kotlin app (Seeker Connect over Mobile Wallet Adapter): signs a shop in with the site's challenge (`/api/session/nonce`, `/api/session`) and reads shop boards (`/api/shop/<owner>`); its package is in `/.well-known/assetlinks.json` too (ADR 0041). | the shop's wallet signs the sign-in message; no transaction |
 
 Values the parts read (windows, limits, allowed instructions, quotas, RPC list, intervals) live in `config/app.json`.
 Text lives in `locales/`. Decisions are in [`docs/decisions/`](decisions/).

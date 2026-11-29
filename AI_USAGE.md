@@ -23,6 +23,9 @@ From that plan the agent wrote nearly everything in the repository:
   scripts in `scripts/`.
 - **Web app:** the Next.js app in `apps/web/` (RPC proxy, fee relayer, wallet sign-in, store), with its English and Malay
   text in `locales/`.
+- **Native Android app:** `apps/seeker/`, scaffolded by the official Solana Mobile CLI (`npx solana-mobile@latest create`,
+  template `kotlin-compose-minimal`); the agent wrote the Kekal screens, the sign-in against the site and the English and
+  Malay strings on top of it.
 - **Tests:** the LiteSVM program tests (including the property, liveness and attack tests), the SDK, script and web tests.
 - **Documents:** the README, the build log, the design brief, the logo in `brand/`, and the diagram and terminal capture in
   `docs/media/`.
@@ -46,6 +49,9 @@ From that plan the agent wrote nearly everything in the repository:
 - **Separate review sessions.** Changes were read by a different AI session than the one that wrote them, which looked at
   the diff and could reject it.
 - **Mechanical checks before a commit:** scope checks, a scan for secrets and private paths, and file-size limits.
+- **The native app on an emulator:** the signed release APK was installed on an Android 14 emulator with the Mobile Wallet
+  Adapter Fake Wallet and run end to end against the live site (connect, identity verified, sign-in checked by the server),
+  and the run was recorded ([release v0.3.0](https://github.com/aimanmalib/kekal/releases/tag/v0.3.0)).
 
 ## Limits of this review
 

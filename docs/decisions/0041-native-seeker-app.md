@@ -20,7 +20,8 @@ The TWA therefore does not qualify, whatever it does.
   `POST /api/session` checks the Ed25519 signature), then shows the shop this wallet owns from `GET /api/shop/<owner>`:
   status, locked reserve, free balance, live warranties, open claims, last check-in and when the shop would be marked
   silent. No transaction is signed, so a fresh wallet with no SOL can run the whole flow. Shop actions stay on the
-  website's shop board.
+  website's shop board. A "See a demo shop" button (0.1.1) shows the same board, read only, for a real shop on devnet,
+  so someone without a shop (a judge with the Fake Wallet) still sees live data.
 - Text in Android string resources, English (`values`) and Malay (`values-ms`); the site URL, chain, wallet identity and
   user agent in `res/values/config.xml`.
 - The live site's wallet sessions were switched on (`KEKAL_SESSION_SECRET` set on the server); before this the session

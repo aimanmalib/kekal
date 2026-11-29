@@ -260,6 +260,23 @@ replaces the 29 Nov cut 4 link. Measured on the finished file:
 | Published copy | `yt-dlp --print duration,availability` | 106 s, unlisted, plays signed out |
 | Video cut tests | `pytest scripts/video/test_cut.py` | 22 passed, 0.04 s |
 
+## Native Seeker app (29 Nov 2026)
+
+`apps/seeker` (ADR 0041), release build signed with the release key (certificate SHA-256
+`09:55:90:63:08:C1:63:57:EA:3B:7A:F9:E1:75:D6:BB:72:1B:66:40:75:56:FA:BA:A7:DD:8F:84:BE:EE:4F:0A`, checked with
+`apksigner verify --print-certs`), installed on an Android 14 (API 34, x86_64) emulator with the Mobile Wallet Adapter
+Fake Wallet v2.2.1 (`fakewallet-v1-debug.apk` from the mobile-wallet-adapter release), against the live site:
+
+| Step | Result |
+|---|---|
+| Connect with Seeker | the Fake Wallet opens its authorize screen naming Kekal, `https://kekal.sasateguh.com`, cluster devnet |
+| App identity | "Verification failed" before the package was in `/.well-known/assetlinks.json`; "Verification successful" after deploy `2236b5d-202611290518`; Google's Digital Asset Links API lists both packages |
+| Sign in to Kekal | the wallet signs the site's one-time challenge; `POST /api/session` accepts the signature and the app shows "Signed in as …" |
+| Shop board | a fresh wallet gets "This wallet has no Kekal shop yet" from `GET /api/shop/<owner>` |
+| Recording | 60 s, on [release v0.3.0](https://github.com/aimanmalib/kekal/releases/tag/v0.3.0) (`kekal-seeker-wallet-flow.mp4`) |
+
+Not measured: a Seeker or another real phone.
+
 ## Public shop page (27 Nov 2026, UTC)
 
 Measured on the live site after deploy `93d656a-202611271621`, showcase shop owner

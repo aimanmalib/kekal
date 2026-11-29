@@ -22,6 +22,9 @@
     <string name="refresh">Refresh</string>
     <string name="disconnect">Disconnect</string>
     <string name="open_demo">Try the no-wallet demo (opens the browser)</string>
+    <string name="demo_shop">See a demo shop from devnet</string>
+    <string name="demo_shop_heading">Demo shop on devnet (read only)</string>
+    <string name="demo_shop_note">A real shop read from the Kekal program. Sign in with the wallet that owns your shop to see yours.</string>
     <string name="error_wallet">The wallet did not complete the request (%1$s).</string>
     <string name="error_server">The Kekal server refused: %1$s</string>
     <string name="error_network">No connection to kekal.sasateguh.com. Try again.</string>

@@ -25,7 +25,7 @@ Ringkasan Bahasa Melayu: see the last section, [Bahasa Melayu](#bahasa-melayu).
 |---|---|
 | Best App Overall on Solana | The Anchor program (20 instructions, 73 tests, nine invariants checked on random walks), the [no-wallet live demo](https://kekal.sasateguh.com/demo) that pays out on devnet, [Status](#status) |
 | Best DeFi App on Solana | A reserve per warranty, locked in a program-owned SPL token vault and paid to the holder when the shop goes silent: [How it works](#how-it-works), [`programs/kekal`](programs/kekal) |
-| Best Solana app built with ElevenLabs | **Listen** reads the card aloud (text to speech) and **Say the fault** turns a spoken claim into text (Scribe), in English and Malay: [ADR 0038](docs/decisions/0038-voice-elevenlabs.md), [`apps/web/src/lib/voice`](apps/web/src/lib/voice) |
+| Best Solana app built with ElevenLabs | **Listen** reads the card aloud (text to speech) and **Say the fault** turns a spoken claim into text (Scribe), in English and Malay: [ADR 0038](docs/decisions/0038-voice-elevenlabs.md), [`apps/web/src/lib/voice`](apps/web/src/lib/voice). **Ask Kekal**, a public ElevenLabs voice agent, answers questions about Kekal in English or Malay: [talk to it](https://elevenlabs.io/app/talk-to?agent_id=agent_6801m8jyss73efqsdptr3drmaz7q), [ADR 0042](docs/decisions/0042-ask-kekal-voice-agent.md) |
 | Best Solana app using Supabase | The live site and keeper store their off-chain data in Supabase Postgres: [ADR 0039](docs/decisions/0039-supabase-store-live.md), [`packages/server/src/postgres.ts`](packages/server/src/postgres.ts) |
 | Best Seeker Mobile App | A native Kotlin app from the official Solana Mobile template (Seeker Connect): [`apps/seeker`](apps/seeker), the signed APK and a recording of the wallet flow on [release v0.3.0](https://github.com/aimanmalib/kekal/releases/tag/v0.3.0), [ADR 0041](docs/decisions/0041-native-seeker-app.md) |
 
@@ -80,6 +80,8 @@ The parts around the program (web app, fee relayer, keeper) and the money flow a
   on the live site in WebKit (iPhone 13) and Chromium ([measurements](docs/MEASURED.md)). A keeper process heartbeats the
   demo shop and sends the steps anyone may send. [`/contoh`](https://kekal.sasateguh.com/contoh) shows all five paths
   from a devnet run, each step linked to its transaction.
+- **Shops:** none uses Kekal yet. First on the waitlist is Tun Wan Solar, a solar installer in Malaysia that is looking for
+  a warranty system and agreed to be named here (the request came through my brother).
 - **Video:** [a 106-second demo](https://youtu.be/7LOC3vipAxU) narrated by an AI clone of my own voice (labelled in the video): the home
   page and the public shop page filmed on the live site, a claim spoken in Malay and the card read aloud by the site's
   ElevenLabs stock voice, the demo paths, the devnet explorer and a replay of the program tests. Music: Sascha Ende,
@@ -89,7 +91,8 @@ The parts around the program (web app, fee relayer, keeper) and the money flow a
 - **Integrations:** [Supabase](https://supabase.com) Postgres is the live store for the web app and the keeper
   ([ADR 0039](docs/decisions/0039-supabase-store-live.md)). [ElevenLabs](https://elevenlabs.io) reads each warranty card
   aloud and turns a spoken claim into text, in English and Malay, with a stock voice
-  ([ADR 0038](docs/decisions/0038-voice-elevenlabs.md)). On Android, the shop and arbiter boards connect a phone wallet
+  ([ADR 0038](docs/decisions/0038-voice-elevenlabs.md)), and [Ask Kekal](https://elevenlabs.io/app/talk-to?agent_id=agent_6801m8jyss73efqsdptr3drmaz7q), an ElevenLabs voice agent, explains
+  Kekal by voice ([ADR 0042](docs/decisions/0042-ask-kekal-voice-agent.md)). On Android, the shop and arbiter boards connect a phone wallet
   (Seeker Seed Vault, Phantom, Solflare) through the [Solana Mobile Wallet Adapter](https://docs.solanamobile.com), and
   the site installs as an Android app ([ADR 0040](docs/decisions/0040-solana-mobile.md)). A native Kotlin app for Seeker signs a
   shop in through Seeker Connect ([ADR 0041](docs/decisions/0041-native-seeker-app.md)).
@@ -106,7 +109,9 @@ The parts around the program (web app, fee relayer, keeper) and the money flow a
 ## Try it
 
 The quickest look is the [live demo](https://kekal.sasateguh.com/demo). In the demo, **Say the fault** lets you file the claim by
-voice and **Listen** under the card reads it aloud, in English or Malay (`?lang=ms`). To run the paths yourself, use the lifecycle script. It starts a throwaway local validator with the built program, creates a
+voice and **Listen** under the card reads it aloud, in English or Malay (`?lang=ms`). On Android, the
+[Seeker app](apps/seeker) (APK on [release v0.3.0](https://github.com/aimanmalib/kekal/releases/tag/v0.3.0)) connects any Mobile
+Wallet Adapter wallet, signs in with the site's challenge and shows a real shop from devnet. To run the paths yourself, use the lifecycle script. It starts a throwaway local validator with the built program, creates a
 config, a demo stablecoin, a shop and five warranties, then walks each warranty down one path and checks the final state on
 chain:
 
@@ -277,6 +282,8 @@ Kick Off was on 27 Nov 2026 at 15:00 UTC. The tag
 
 Where Kekal differs: silence pays (no evaluator or oracle decides a claim the shop ignores), a dormant-shop switch pays every
 live warranty, the buyer holds a QR bearer key with no wallet and no fees, and every state has an exit with a deadline.
+Escrow checkouts for social commerce protect a buyer until delivery; Kekal covers the years after the sale, including the
+case where the seller is gone.
 
 ## Limits
 

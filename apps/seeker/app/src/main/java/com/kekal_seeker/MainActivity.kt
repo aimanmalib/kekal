@@ -54,6 +54,8 @@ class MainActivity : ComponentActivity() {
                         onConnect = { viewModel.connect(this) },
                         onSignIn = { viewModel.signIn(this) },
                         onRefresh = { viewModel.refreshShop() },
+                        onDemoShop = { viewModel.loadDemoShop() },
+                        demoOwner = viewModel.demoOwner,
                         onOpen = open,
                         onDisconnect = { viewModel.disconnect() },
                         modifier = Modifier.padding(innerPadding),
@@ -82,6 +84,8 @@ fun ShopScreen(
     onOpen: (String) -> Unit,
     onDisconnect: () -> Unit,
     modifier: Modifier = Modifier,
+    onDemoShop: () -> Unit = {},
+    demoOwner: String = "",
 ) {
     Column(
         modifier = modifier
@@ -107,8 +111,14 @@ fun ShopScreen(
             } else {
                 Text(stringResource(R.string.signed_in, short(state.signedInAs)), style = MaterialTheme.typography.bodyMedium, textAlign = TextAlign.Center)
             }
-            state.shop?.let { ShopCard(it, address, onRefresh, onOpen, state.isLoading) }
+            state.shop?.let { ShopCard(it, address, onRefresh, onOpen, state.isLoading, R.string.shop_heading) }
             OutlinedButton(onClick = onDisconnect, enabled = !state.isLoading) { Text(stringResource(R.string.disconnect)) }
+        }
+        if (state.demoShop == null) {
+            OutlinedButton(onClick = onDemoShop, enabled = !state.isLoading) { Text(stringResource(R.string.demo_shop)) }
+        } else {
+            ShopCard(state.demoShop, demoOwner, onDemoShop, onOpen, state.isLoading, R.string.demo_shop_heading)
+            Text(stringResource(R.string.demo_shop_note), style = MaterialTheme.typography.bodySmall, textAlign = TextAlign.Center)
         }
         if (state.isLoading) CircularProgressIndicator()
         state.message?.let { Text(it, style = MaterialTheme.typography.bodySmall, textAlign = TextAlign.Center) }
@@ -117,10 +127,10 @@ fun ShopScreen(
 }
 
 @Composable
-private fun ShopCard(shop: ShopBoard, owner: String, onRefresh: () -> Unit, onOpen: (String) -> Unit, busy: Boolean) {
+private fun ShopCard(shop: ShopBoard, owner: String, onRefresh: () -> Unit, onOpen: (String) -> Unit, busy: Boolean, heading: Int) {
     Card(modifier = Modifier.fillMaxWidth()) {
         Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
-            Text(stringResource(R.string.shop_heading), style = MaterialTheme.typography.titleMedium)
+            Text(stringResource(heading), style = MaterialTheme.typography.titleMedium)
             if (!shop.hasShop) {
                 Text(stringResource(R.string.no_shop), style = MaterialTheme.typography.bodyMedium)
                 return@Column

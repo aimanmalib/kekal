@@ -31,6 +31,8 @@ data class WalletUiState(
     /** The wallet the Kekal server verified after the signed challenge, or null. */
     val signedInAs: String? = null,
     val shop: ShopBoard? = null,
+    /** A real shop on devnet shown read-only, so the board can be seen without owning a shop. */
+    val demoShop: ShopBoard? = null,
 )
 
 private const val SIGNATURE_BYTES = 64
@@ -102,6 +104,16 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
     fun disconnect() = viewModelScope.launch {
         perform { seekerConnect.disconnect(); _uiState.update { WalletUiState() }; null }
     }
+
+    fun loadDemoShop() = viewModelScope.launch {
+        perform {
+            val board = withContext(Dispatchers.IO) { api.shop(demoOwner) }
+            _uiState.update { it.copy(demoShop = board) }
+            null
+        }
+    }
+
+    val demoOwner: String = res.getString(R.string.kekal_demo_shop_owner)
 
     fun siteUrl(path: String): String = site + path
 

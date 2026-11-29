@@ -15,6 +15,8 @@ the Mobile Wallet Adapter). Package `com.sasateguh.kekal.seeker`, Solana devnet.
 3. **Your shop on devnet**: the shop this wallet owns, read from the program through `GET /api/shop/<owner>`: status,
    locked reserve, free balance, live warranties, open claims, last check-in and when the shop would be marked silent,
    with a link to its public page. A wallet with no shop is told so and pointed to the no-wallet demo.
+4. **See a demo shop** (0.1.1): the same board for a real shop on devnet, read only, so the app shows live data before
+   you own a shop. Its owner address is in `res/values/config.xml`.
 
 English and Malay follow the phone's language (`res/values`, `res/values-ms`). The site URL, chain and wallet identity
 are in `res/values/config.xml`.
